@@ -106,6 +106,7 @@ jobs:
           mkdir _site
           cp -r data-dashboard/{app.js,chart-genie.html,style.css,assets} _site/
           node build-browser-parser.mjs --output _site/assets/chart-command-parser.mjs
+          python stage-site.py _site
           python browser-cases.py ${{ matrix.partition }}
       - name: Replay reviewed browser cases
         env:

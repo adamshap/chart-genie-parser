@@ -259,9 +259,23 @@ function healthCarePriceRequest(text) {
   if (/^(?:health|medical) ?care$/.test(q)) return {action:"range", series, rate};
 }
 
+// The browser also dispatches axis edits directly. Preserve custom titles and
+// ordinary plotted labels while resolving the same abbreviations on both paths.
+function axisRequest(text,options,resolveAll=false) {
+  const axis=axisRequests.request(text,options);
+  if (!["axis","scatterAxisEdit"].includes(axis?.action)) return axis;
+  const raw=axisRequests.normalize(text);
+  const placement=raw
+    .replace(/\b(core|headline) pec\b/gi,"$1 PCE")
+    .replace(/\b(c\.p\.i|p\.c\.e|p\.p\.i)\b\.?/gi,(_,letters)=>letters.replace(/\./g,"").toUpperCase());
+  if (!resolveAll && raw===placement) return axis;
+  const resolved=finance.interpret(placement);
+  return ["axis","scatterXAxis","scatterAxisEdit"].includes(resolved?.action) ? resolved : axis;
+}
+
 export default {
   discover,
-  axisRequest:axisRequests.request,
+  axisRequest,
   correctRelationSpelling,
   demographicKey:grammar.demographicKey,
   split(text) {
@@ -287,14 +301,8 @@ export default {
       if (menu) return menu;
       if(/\bism\b/i.test(text) && !/^(?:(?:please|pls|now) )*(?:label|lable|title|rename|name|call|set .*?(?:label|title)|change .*?(?:label|title))\b/i.test(text.trim()))
         return {action:"licensedSeriesUnavailable",provider:"ISM"};
-      const axis=axisRequests.request(text);
-      if(axis){
-        if(["axis","scatterAxisEdit"].includes(axis.action)){
-          const resolved=finance.interpret(axisRequests.normalize(text));
-          if(["axis","scatterXAxis","scatterAxisEdit"].includes(resolved?.action))return resolved;
-        }
-        return axis;
-      }
+      const axis=axisRequest(text,{},true);
+      if(axis) return axis;
       let phrased = normalizeRequestPhrasing(text);
       if(/^(?:make|compare) .*(?:\bcontributions?\b|\bCPI (?:by category|as a stacked bar chart)\b)/i.test(phrased))
         phrased=phrased.replace(/^(?:make|compare) /i,'show ');
