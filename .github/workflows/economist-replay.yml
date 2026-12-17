@@ -1,0 +1,21 @@
+name: Chart Genie economist conversations
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Replay five million chart requests and follow-ups
+        run: node rule-tests/check_economist_conversations.mjs 5000000 economist-replay.json 20981
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          retention-days: 1
+          name: economist-replay
+          path: economist-replay.json

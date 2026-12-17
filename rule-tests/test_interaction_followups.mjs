@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import parser from '../browser-parser.mjs';
+for(const text of ['but as bars','show as bars','shwo as bars'])assert.equal(parser.parse(text).type,'bar',text);
+for(const text of ['show as','but as'])assert.equal(parser.parse(text).action,'clarifyChartType',text);
+for(const text of ['but','but please'])assert.equal(parser.parse(text).action,'clarifyChartEdit',text);
+assert.equal(parser.parse('pls and UR').series,'[unrate]');
+assert.equal(parser.parse('throw in M2').series,'[m2sl]');
+assert.equal(parser.parse('show as scatter').pairRequired,undefined);
+assert.equal(parser.parse('rebase to 100 in Jan 2015').kind,'normalizedIndex');
+assert.deepEqual(parser.parse('pls show real PCE since 2010'),{action:'range',series:'[real_pce]',period:['2010',null]});
+assert.equal(parser.split('add a linear pretrend from 2015 to 2019 and extend it forward').length,1);
+assert.equal(parser.split('show GDP; add CPI').length,2);
+const pair=parser.parse('plot US crude prices versus CPI less food and energy');
+assert.deepEqual([pair.series,pair.other],['[commodity_wti]','[core_cpi]']);
+const duplicate=parser.parse('plot core personal consumption expenditures inflation versus CPI');
+assert.deepEqual([duplicate.series,duplicate.other],['[core]','[cpi]']);
+console.log('Vague follow-ups, shorthand, published aliases and whole pretrend requests passed.');

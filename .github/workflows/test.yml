@@ -1,0 +1,120 @@
+name: Chart Genie rules
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          repository: adamshap/data-dashboard
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/.github/
+            !/tools/
+          path: data-dashboard
+          fetch-depth: 2
+      - name: Install the pinned browser build
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test interpreter and regression cases
+        env:
+          CHART_GENIE_DASHBOARD: ${{ github.workspace }}/data-dashboard
+        run: |
+          node --test worker.test.mjs
+          node rule-tests/test_axis_requests.cjs
+          node rule-tests/test_interaction_followups.mjs
+          node rule-tests/test_interactions_round2.mjs
+          node rule-tests/test_finance_suggestions.mjs
+          node rule-tests/check_finance_names.mjs finance-names.json
+          node rule-tests/check_existing_home_sales.mjs
+          node rule-tests/test_align_data_start.cjs
+          node rule-tests/test_chart_commands.js
+          node rule-tests/test_measure_choices.mjs
+          node rule-tests/test_chart_genie_pce.js 4000
+          node rule-tests/check_exclusion_language.cjs
+          node rule-tests/test_chart_genie_inflation_research.js 10000
+          node rule-tests/test_chart_switches.js 10000
+          node rule-tests/test_treasury_curves.js 5000
+          node rule-tests/test_stack_order_commands.js
+          node rule-tests/test_everyday_phrasing.mjs
+      - name: Check renderer and labor requests against the candidate
+        run: |
+          export CHART_GENIE_PARSER="$RUNNER_TEMP/parser.mjs"
+          node build-browser-parser.mjs --output "$CHART_GENIE_PARSER"
+          node data-dashboard/automation/tests/test_labor_economist_requests.mjs
+          cp "$CHART_GENIE_PARSER" data-dashboard/assets/chart-command-parser.mjs
+          node data-dashboard/automation/tests/test_chart_renderer.js data-dashboard
+
+  published-parity:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/parser-parity.yml
+
+  dashboard:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.head.outputs.sha }}
+    steps:
+      - id: head
+        run: |
+          sha=$(git ls-remote https://github.com/adamshap/data-dashboard.git refs/heads/main | cut -f1)
+          [[ $sha =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  browser:
+    needs: dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        partition: [quick, remaining]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          repository: adamshap/data-dashboard
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/.github/
+            !/tools/
+          ref: ${{ needs.dashboard.outputs.sha }}
+          path: data-dashboard
+          fetch-depth: 2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Stage public frontend with the candidate parser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          pip install -r data-dashboard/automation/chart-genie-test-requirements.txt
+          python -m playwright install --with-deps chromium
+          mkdir _site
+          cp -r data-dashboard/{app.js,chart-genie.html,style.css,assets} _site/
+          node build-browser-parser.mjs --output _site/assets/chart-command-parser.mjs
+          python browser-cases.py ${{ matrix.partition }}
+      - name: Replay reviewed browser cases
+        env:
+          CHART_GENIE_PUBLIC_DATA: '1'
+        run: |
+          python data-dashboard/automation/tests/check_chart_genie_requests_parallel.py --workers 4 --site _site --cases cases.json --output replay.json
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          retention-days: 1
+          name: browser-${{ matrix.partition }}
+          path: replay.json

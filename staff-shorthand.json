@@ -1,0 +1,316 @@
+{
+  "treasury_3m": [
+    "3m UST",
+    "UST 3m",
+    "3m Treasury",
+    "3m Tsy",
+    "Tsy 3m"
+  ],
+  "treasury_6m": [
+    "6m UST",
+    "UST 6m",
+    "6m Treasury",
+    "6m Tsy",
+    "Tsy 6m"
+  ],
+  "treasury_1y": [
+    "1y UST",
+    "UST 1y",
+    "1y Treasury",
+    "1y Tsy",
+    "Tsy 1y"
+  ],
+  "treasury_2y": [
+    "2y UST",
+    "UST 2y",
+    "2y Treasury",
+    "2y Tsy",
+    "Tsy 2y"
+  ],
+  "treasury_5y": [
+    "5y UST",
+    "UST 5y",
+    "5y Treasury",
+    "5y Tsy",
+    "Tsy 5y"
+  ],
+  "treasury_10y": [
+    "10y UST",
+    "UST 10y",
+    "10y Treasury",
+    "10y Tsy",
+    "Tsy 10y"
+  ],
+  "treasury_20y": [
+    "20y UST",
+    "UST 20y",
+    "20y Treasury",
+    "20y Tsy",
+    "Tsy 20y"
+  ],
+  "treasury_30y": [
+    "30y UST",
+    "UST 30y",
+    "30y Treasury",
+    "30y Tsy",
+    "Tsy 30y"
+  ],
+  "treasury_real_5y": [
+    "5y TIPS yield",
+    "5y real UST",
+    "real 5y Tsy",
+    "5y real Treasury"
+  ],
+  "treasury_real_10y": [
+    "10y TIPS yield",
+    "10y real UST",
+    "real 10y Tsy",
+    "10y real Treasury"
+  ],
+  "treasury_real_30y": [
+    "30y TIPS yield",
+    "30y real UST",
+    "real 30y Tsy",
+    "30y real Treasury"
+  ],
+  "treasury_10y_2y": [
+    "2s10s",
+    "2s10s slope",
+    "10y minus 2y",
+    "10y-2y"
+  ],
+  "treasury_10y_3m": [
+    "10y-3m",
+    "10y minus 3m",
+    "3m10y slope"
+  ],
+  "effective_fed_funds": [
+    "EFFR",
+    "effective FF",
+    "effective funds"
+  ],
+  "sofr": [
+    "SOFR",
+    "SOFR rate"
+  ],
+  "excess_bond_premium": [
+    "EBP",
+    "GZ EBP",
+    "excess bond premium"
+  ],
+  "gz_credit_spread": [
+    "GZ spread",
+    "GZ credit spread"
+  ],
+  "nfci": [
+    "NFCI",
+    "Chicago NFCI"
+  ],
+  "anfci": [
+    "ANFCI",
+    "adjusted NFCI"
+  ],
+  "mortgage_rate_30y": [
+    "30y FRM",
+    "30yr fixed mortgage",
+    "30y mortgage rate"
+  ],
+  "mortgage_rate_15y": [
+    "15y FRM",
+    "15yr fixed mortgage",
+    "15y mortgage rate"
+  ],
+  "vacancy_unemployment": [
+    "V/U",
+    "V-U ratio",
+    "vacancies per unemployed"
+  ],
+  "iorb": [
+    "IORB",
+    "reserve balance rate"
+  ],
+  "industrial_production": [
+    "IP",
+    "total IP",
+    "headline IP"
+  ],
+  "manufacturing_production": [
+    "mfg IP",
+    "IP mfg",
+    "manufacturing IP"
+  ],
+  "ip_durable": [
+    "durables IP",
+    "durable mfg IP"
+  ],
+  "ip_nondurable": [
+    "nondurables IP",
+    "nondurable mfg IP"
+  ],
+  "ip_mining": [
+    "mining IP",
+    "IP mining"
+  ],
+  "ip_utilities": [
+    "utilities IP",
+    "IP utilities"
+  ],
+  "ip_motor_vehicles": [
+    "motor vehicle IP",
+    "autos IP"
+  ],
+  "ip_business_equipment": [
+    "biz equipment IP",
+    "business equipment IP"
+  ],
+  "capacity_utilization": [
+    "total CU",
+    "total cap util",
+    "aggregate CU"
+  ],
+  "capacity_manufacturing": [
+    "mfg CU",
+    "mfg cap util",
+    "manufacturing CU"
+  ],
+  "capacity_mining": [
+    "mining CU",
+    "mining cap util"
+  ],
+  "capacity_utilities": [
+    "utilities CU",
+    "utilities cap util"
+  ],
+  "productivity_nonfarm": [
+    "NFB productivity",
+    "NFB output/hr",
+    "nonfarm biz productivity"
+  ],
+  "productivity_business": [
+    "biz sector productivity",
+    "business sector output/hr"
+  ],
+  "productivity_manufacturing": [
+    "mfg productivity",
+    "mfg output/hr"
+  ],
+  "ulcnfb": [
+    "NFB ULC",
+    "ULC NFB",
+    "nonfarm biz ULC"
+  ],
+  "ulcbs": [
+    "biz sector ULC",
+    "business sector ULC"
+  ],
+  "ulcmfg": [
+    "mfg ULC",
+    "ULC mfg",
+    "manufacturing ULC"
+  ],
+  "tfp_util": [
+    "util-adj TFP",
+    "util adjusted TFP",
+    "util-adj total factor productivity"
+  ],
+  "real_gdp": [
+    "RGDP",
+    "real GDP"
+  ],
+  "real_gdi": [
+    "RGDI",
+    "real GDI"
+  ],
+  "real_disposable_income": [
+    "real DPI",
+    "RDPI"
+  ],
+  "personal_saving_rate": [
+    "PSAVERT",
+    "personal saving rate"
+  ],
+  "housing_starts": [
+    "HOUST",
+    "housing starts"
+  ],
+  "housing_permits": [
+    "BLDG permits",
+    "housing permits"
+  ],
+  "housing_completions": [
+    "housing completions",
+    "housing units completed"
+  ],
+  "gscpi": [
+    "GSCPI",
+    "NY Fed GSCPI"
+  ],
+  "real_exports_goods": [
+    "real goods exports",
+    "real goods X"
+  ],
+  "real_imports_goods": [
+    "real goods imports",
+    "real goods M"
+  ],
+  "real_exports_services": [
+    "real services exports",
+    "real services X"
+  ],
+  "real_imports_services": [
+    "real services imports",
+    "real services M"
+  ],
+  "federal_debt_public_gdp": [
+    "debt held by public/GDP",
+    "publicly held fed debt/GDP"
+  ],
+  "federal_deficit_gdp": [
+    "fed deficit/GDP",
+    "federal deficit/GDP"
+  ],
+  "federal_receipts_gdp": [
+    "fed receipts/GDP",
+    "federal receipts/GDP"
+  ],
+  "federal_outlays_gdp": [
+    "fed outlays/GDP",
+    "federal outlays/GDP"
+  ],
+  "federal_net_interest_gdp": [
+    "fed net interest/GDP",
+    "federal net interest/GDP"
+  ],
+  "commodity_brent": [
+    "Brent",
+    "Brent crude"
+  ],
+  "commodity_wti": [
+    "WTI",
+    "WTI crude"
+  ],
+  "fed_funds_upper": [
+    "FF target upper",
+    "FF upper bound"
+  ],
+  "fed_funds_lower": [
+    "FF target lower",
+    "FF lower bound"
+  ],
+  "nominal_durable_orders": [
+    "nom DG orders",
+    "nominal durables orders"
+  ],
+  "real_durable_orders": [
+    "real DG orders",
+    "real durables orders"
+  ],
+  "nominal_ex_transport_orders": [
+    "nom DG ex transp",
+    "nom durables orders ex transport"
+  ],
+  "real_ex_transport_orders": [
+    "real DG ex transp",
+    "real durables orders ex transport"
+  ]
+}

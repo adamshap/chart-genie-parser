@@ -1,0 +1,2289 @@
+[
+  {
+    "id": "treasury_3m",
+    "name": "3-month Treasury yield",
+    "aliases": [
+      "3 mo treasury",
+      "treasury 3m",
+      "3m treasury yield",
+      "3-month yield",
+      "3-month Treasury rate",
+      "3m yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_6m",
+    "name": "6-month Treasury yield",
+    "aliases": [
+      "6 mo treasury",
+      "treasury 6m",
+      "6m treasury yield",
+      "6-month yield",
+      "6-month Treasury rate",
+      "6m yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_1y",
+    "name": "1-year Treasury yield",
+    "aliases": [
+      "1 yr treasury",
+      "treasury 1y",
+      "1y treasury yield",
+      "1-year yield",
+      "1-year Treasury rate",
+      "1y yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_2y",
+    "name": "2-year Treasury yield",
+    "aliases": [
+      "2 yr treasury",
+      "treasury 2y",
+      "2y treasury yield",
+      "2-year yield",
+      "2-year Treasury rate",
+      "2y yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_5y",
+    "name": "5-year Treasury yield",
+    "aliases": [
+      "5 yr treasury",
+      "treasury 5y",
+      "5y treasury yield",
+      "5-year yield",
+      "5-year Treasury rate",
+      "5y yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_10y",
+    "name": "10-year Treasury yield",
+    "aliases": [
+      "10 yr treasury",
+      "treasury 10y",
+      "10y treasury yield",
+      "10-year yield",
+      "10-year Treasury rate",
+      "10y yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_20y",
+    "name": "20-year Treasury yield",
+    "aliases": [
+      "20 yr treasury",
+      "treasury 20y",
+      "20y treasury yield",
+      "20-year yield",
+      "20-year Treasury rate",
+      "20y yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_30y",
+    "name": "30-year Treasury yield",
+    "aliases": [
+      "30 yr treasury",
+      "treasury 30y",
+      "30y treasury yield",
+      "30-year yield",
+      "30-year Treasury rate",
+      "30y yield"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_real_5y",
+    "name": "5-year real Treasury yield",
+    "aliases": [
+      "5y real yield",
+      "5-year TIPS yield",
+      "real 5-year Treasury",
+      "5yr TIPS"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_real_10y",
+    "name": "10-year real Treasury yield",
+    "aliases": [
+      "10y real yield",
+      "10-year TIPS yield",
+      "real 10-year Treasury",
+      "10yr TIPS"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_real_30y",
+    "name": "30-year real Treasury yield",
+    "aliases": [
+      "30y real yield",
+      "30-year TIPS yield",
+      "real 30-year Treasury",
+      "30yr TIPS"
+    ],
+    "group": "Treasury yields"
+  },
+  {
+    "id": "treasury_10y_2y",
+    "name": "10-year minus 2-year Treasury yield",
+    "aliases": [
+      "2s10s",
+      "10y-2y",
+      "10 year 2 year spread",
+      "yield curve slope",
+      "Treasury yield curve slope"
+    ],
+    "group": "Yield curve spreads"
+  },
+  {
+    "id": "treasury_10y_3m",
+    "name": "10-year minus 3-month Treasury yield",
+    "aliases": [
+      "3m10y",
+      "10y-3m",
+      "10-year 3-month spread",
+      "10 year 3 month yield curve"
+    ],
+    "group": "Yield curve spreads"
+  },
+  {
+    "id": "effective_fed_funds",
+    "name": "Effective federal funds rate",
+    "aliases": [
+      "fed funds",
+      "fed funds rate",
+      "EFFR",
+      "federal funds rate",
+      "effective funds rate"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "fed_funds_lower",
+    "name": "Fed funds target range · Lower bound",
+    "aliases": [
+      "target rate lower bound",
+      "fed funds target lower limit"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "fed_funds_upper",
+    "name": "Fed funds target range · Upper bound",
+    "aliases": [
+      "target rate upper bound",
+      "fed funds target upper limit"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "fed_funds_midpoint",
+    "name": "Fed funds target range · Midpoint",
+    "aliases": [
+      "Fed policy rate",
+      "Fed target rate",
+      "federal funds target midpoint",
+      "FOMC target midpoint"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "sofr",
+    "name": "Secured Overnight Financing Rate (SOFR)",
+    "aliases": [
+      "SOFR rate",
+      "overnight repo rate",
+      "secured overnight rate"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "sf_fed_proxy_funds_rate",
+    "name": "SF Fed proxy funds rate",
+    "aliases": [
+      "proxy funds rate",
+      "proxy rate",
+      "SF Fed proxy rate",
+      "SF Fed proxy federal funds rate",
+      "proxy federal funds rate",
+      "San Francisco Fed proxy rate",
+      "San Francisco Fed proxy funds rate"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "dprime",
+    "name": "Bank prime loan rate",
+    "aliases": [
+      "prime rate",
+      "US prime rate",
+      "bank prime"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "dcpf3m",
+    "name": "90-day AA financial commercial paper rate",
+    "aliases": [
+      "90-day financial CP",
+      "AA financial CP rate"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "dcpn3m",
+    "name": "90-day AA nonfinancial commercial paper rate",
+    "aliases": [
+      "90-day nonfinancial CP",
+      "AA nonfinancial CP rate"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "gz_credit_spread",
+    "name": "Corporate credit spread (Gilchrist–Zakrajšek)",
+    "aliases": [
+      "credit spread",
+      "corporate credit spread",
+      "GZ spread",
+      "corporate bond spread"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "excess_bond_premium",
+    "name": "Excess bond premium",
+    "aliases": [
+      "EBP",
+      "excess premium",
+      "corporate bond risk premium"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "fci_growth",
+    "name": "Financial Conditions Impulse on Growth (FCI-G)",
+    "aliases": [
+      "financial conditions impulse",
+      "FCI-G",
+      "Fed financial conditions impulse"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "totalsl",
+    "name": "Total consumer credit",
+    "aliases": [
+      "consumer credit",
+      "consumer credit outstanding",
+      "total consumer credit outstanding",
+      "consumer borrowing",
+      "TOTALSL"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "revolsl",
+    "name": "Revolving consumer credit",
+    "aliases": [
+      "revolving credit",
+      "revolving consumer credit outstanding",
+      "REVOLSL"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "nonrevsl",
+    "name": "Nonrevolving consumer credit",
+    "aliases": [
+      "nonrevolving credit",
+      "non-revolving credit",
+      "non-revolving consumer credit",
+      "nonrevolving consumer credit outstanding",
+      "NONREVSL"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "loaninv",
+    "name": "Bank credit · All commercial banks",
+    "aliases": [
+      "LOANINV",
+      "bank credit",
+      "commercial bank credit",
+      "total bank credit",
+      "bank credit at commercial banks"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "loaninvnsa",
+    "name": "Bank credit · All commercial banks (NSA)",
+    "aliases": [
+      "LOANINVNSA",
+      "bank credit NSA",
+      "bank credit unadjusted",
+      "bank credit not seasonally adjusted",
+      "commercial bank credit NSA",
+      "commercial bank credit unadjusted",
+      "commercial bank credit not seasonally adjusted",
+      "total bank credit NSA",
+      "total bank credit unadjusted",
+      "total bank credit not seasonally adjusted",
+      "bank credit at commercial banks NSA",
+      "bank credit at commercial banks unadjusted",
+      "bank credit at commercial banks not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "invest",
+    "name": "Securities in bank credit · All commercial banks",
+    "aliases": [
+      "INVEST",
+      "bank investment securities",
+      "investment securities at commercial banks",
+      "bank securities holdings",
+      "securities in bank credit"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "investnsa",
+    "name": "Securities in bank credit · All commercial banks (NSA)",
+    "aliases": [
+      "INVESTNSA",
+      "bank investment securities NSA",
+      "bank investment securities unadjusted",
+      "bank investment securities not seasonally adjusted",
+      "investment securities at commercial banks NSA",
+      "investment securities at commercial banks unadjusted",
+      "investment securities at commercial banks not seasonally adjusted",
+      "bank securities holdings NSA",
+      "bank securities holdings unadjusted",
+      "bank securities holdings not seasonally adjusted",
+      "securities in bank credit NSA",
+      "securities in bank credit unadjusted",
+      "securities in bank credit not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "usgsec",
+    "name": "Treasury and agency securities · All commercial banks",
+    "aliases": [
+      "USGSEC",
+      "treasury and agency securities at banks",
+      "bank holdings of Treasury and agency securities"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "usgsecnsa",
+    "name": "Treasury and agency securities · All commercial banks (NSA)",
+    "aliases": [
+      "USGSECNSA",
+      "treasury and agency securities at banks NSA",
+      "treasury and agency securities at banks unadjusted",
+      "treasury and agency securities at banks not seasonally adjusted",
+      "bank holdings of Treasury and agency securities NSA",
+      "bank holdings of Treasury and agency securities unadjusted",
+      "bank holdings of Treasury and agency securities not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "othsec",
+    "name": "Other securities · All commercial banks",
+    "aliases": [
+      "OTHSEC",
+      "other securities at commercial banks"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "othsecnsa",
+    "name": "Other securities · All commercial banks (NSA)",
+    "aliases": [
+      "OTHSECNSA",
+      "other securities at commercial banks NSA",
+      "other securities at commercial banks unadjusted",
+      "other securities at commercial banks not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "loans",
+    "name": "Loans and leases in bank credit · All commercial banks",
+    "aliases": [
+      "LOANS",
+      "bank loans and leases",
+      "loans and leases",
+      "bank lending",
+      "total bank loans"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "loansnsa",
+    "name": "Loans and leases in bank credit · All commercial banks (NSA)",
+    "aliases": [
+      "LOANSNSA",
+      "bank loans and leases NSA",
+      "bank loans and leases unadjusted",
+      "bank loans and leases not seasonally adjusted",
+      "loans and leases NSA",
+      "loans and leases unadjusted",
+      "loans and leases not seasonally adjusted",
+      "bank lending NSA",
+      "bank lending unadjusted",
+      "bank lending not seasonally adjusted",
+      "total bank loans NSA",
+      "total bank loans unadjusted",
+      "total bank loans not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "busloans",
+    "name": "Commercial and industrial loans · All commercial banks",
+    "aliases": [
+      "BUSLOANS",
+      "C&I loans",
+      "C and I loans",
+      "CI loans",
+      "bank business loans",
+      "commercial industrial loans"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "busloansnsa",
+    "name": "Commercial and industrial loans · All commercial banks (NSA)",
+    "aliases": [
+      "BUSLOANSNSA",
+      "C&I loans NSA",
+      "C&I loans unadjusted",
+      "C&I loans not seasonally adjusted",
+      "C and I loans NSA",
+      "C and I loans unadjusted",
+      "C and I loans not seasonally adjusted",
+      "CI loans NSA",
+      "CI loans unadjusted",
+      "CI loans not seasonally adjusted",
+      "bank business loans NSA",
+      "bank business loans unadjusted",
+      "bank business loans not seasonally adjusted",
+      "commercial industrial loans NSA",
+      "commercial industrial loans unadjusted",
+      "commercial industrial loans not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "realln",
+    "name": "Real estate loans · All commercial banks",
+    "aliases": [
+      "REALLN",
+      "bank real estate loans",
+      "real estate lending at banks"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "reallnnsa",
+    "name": "Real estate loans · All commercial banks (NSA)",
+    "aliases": [
+      "REALLNNSA",
+      "bank real estate loans NSA",
+      "bank real estate loans unadjusted",
+      "bank real estate loans not seasonally adjusted",
+      "real estate lending at banks NSA",
+      "real estate lending at banks unadjusted",
+      "real estate lending at banks not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "creacbm027sbog",
+    "name": "Commercial real estate loans · All commercial banks",
+    "aliases": [
+      "CREACBM027SBOG",
+      "CRE loans",
+      "commercial real estate lending",
+      "commercial real estate loans at banks"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "creacbm027nbog",
+    "name": "Commercial real estate loans · All commercial banks (NSA)",
+    "aliases": [
+      "CREACBM027NBOG",
+      "CRE loans NSA",
+      "CRE loans unadjusted",
+      "CRE loans not seasonally adjusted",
+      "commercial real estate lending NSA",
+      "commercial real estate lending unadjusted",
+      "commercial real estate lending not seasonally adjusted",
+      "commercial real estate loans at banks NSA",
+      "commercial real estate loans at banks unadjusted",
+      "commercial real estate loans at banks not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "rreacbm027sbog",
+    "name": "Residential real estate loans · All commercial banks",
+    "aliases": [
+      "RREACBM027SBOG",
+      "residential real estate lending at banks",
+      "bank residential real estate loans"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "rreacbm027nbog",
+    "name": "Residential real estate loans · All commercial banks (NSA)",
+    "aliases": [
+      "RREACBM027NBOG",
+      "residential real estate lending at banks NSA",
+      "residential real estate lending at banks unadjusted",
+      "residential real estate lending at banks not seasonally adjusted",
+      "bank residential real estate loans NSA",
+      "bank residential real estate loans unadjusted",
+      "bank residential real estate loans not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "consumer",
+    "name": "Consumer loans · All commercial banks",
+    "aliases": [
+      "CONSUMER",
+      "consumer loans",
+      "bank consumer loans",
+      "consumer loans at commercial banks"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "consumernsa",
+    "name": "Consumer loans · All commercial banks (NSA)",
+    "aliases": [
+      "CONSUMERNSA",
+      "consumer loans NSA",
+      "consumer loans unadjusted",
+      "consumer loans not seasonally adjusted",
+      "bank consumer loans NSA",
+      "bank consumer loans unadjusted",
+      "bank consumer loans not seasonally adjusted",
+      "consumer loans at commercial banks NSA",
+      "consumer loans at commercial banks unadjusted",
+      "consumer loans at commercial banks not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "aolacbm027sbog",
+    "name": "All other loans and leases · All commercial banks",
+    "aliases": [
+      "AOLACBM027SBOG",
+      "other bank loans",
+      "other commercial bank loans",
+      "other loans and leases",
+      "all other loans and leases"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "aolacbm027nbog",
+    "name": "All other loans and leases · All commercial banks (NSA)",
+    "aliases": [
+      "AOLACBM027NBOG",
+      "other bank loans NSA",
+      "other bank loans unadjusted",
+      "other bank loans not seasonally adjusted",
+      "other commercial bank loans NSA",
+      "other commercial bank loans unadjusted",
+      "other commercial bank loans not seasonally adjusted",
+      "other loans and leases NSA",
+      "other loans and leases unadjusted",
+      "other loans and leases not seasonally adjusted",
+      "all other loans and leases NSA",
+      "all other loans and leases unadjusted",
+      "all other loans and leases not seasonally adjusted"
+    ],
+    "group": "Commercial bank credit"
+  },
+  {
+    "id": "m1sl",
+    "name": "M1 money stock",
+    "aliases": [
+      "M1SL",
+      "M1",
+      "M1 money supply"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "m1ns",
+    "name": "M1 money stock (NSA)",
+    "aliases": [
+      "M1NS",
+      "M1 NSA",
+      "M1 unadjusted",
+      "M1 not seasonally adjusted"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "m2sl",
+    "name": "M2 money stock",
+    "aliases": [
+      "M2SL",
+      "M2",
+      "money supply",
+      "money stock",
+      "M2 money supply",
+      "broad money"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "m2ns",
+    "name": "M2 money stock (NSA)",
+    "aliases": [
+      "M2NS",
+      "M2 NSA",
+      "M2 unadjusted",
+      "M2 not seasonally adjusted"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "m3sl",
+    "name": "M3 money stock (discontinued)",
+    "aliases": [
+      "M3SL",
+      "M3",
+      "M3 money supply",
+      "M3 money stock"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "m3ns",
+    "name": "M3 money stock (NSA, discontinued)",
+    "aliases": [
+      "M3NS",
+      "M3 NSA",
+      "M3 unadjusted"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "mdlm",
+    "name": "Other liquid deposits",
+    "aliases": [
+      "MDLM"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "stdsl",
+    "name": "Small-denomination time deposits",
+    "aliases": [
+      "STDSL",
+      "small time deposits"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "rmfsl",
+    "name": "Retail money market funds",
+    "aliases": [
+      "RMFSL",
+      "retail money market fund balances"
+    ],
+    "group": "Money stock"
+  },
+  {
+    "id": "bogmbase",
+    "name": "Monetary base",
+    "aliases": [
+      "BOGMBASE",
+      "base money",
+      "high powered money",
+      "monetary base total"
+    ],
+    "group": "Reserve aggregates"
+  },
+  {
+    "id": "mbcurrcir",
+    "name": "Currency in circulation · Monetary base",
+    "aliases": [
+      "MBCURRCIR",
+      "currency in circulation",
+      "currency component of the monetary base"
+    ],
+    "group": "Reserve aggregates"
+  },
+  {
+    "id": "bogmbbm",
+    "name": "Reserve balances · Monetary base",
+    "aliases": [
+      "BOGMBBM",
+      "reserve balances",
+      "bank reserves at the Fed",
+      "monetary base reserve balances"
+    ],
+    "group": "Reserve aggregates"
+  },
+  {
+    "id": "totresns",
+    "name": "Total reserves of depository institutions",
+    "aliases": [
+      "TOTRESNS",
+      "total reserves",
+      "reserve aggregates",
+      "aggregate reserves"
+    ],
+    "group": "Reserve aggregates"
+  },
+  {
+    "id": "nonborres",
+    "name": "Nonborrowed reserves",
+    "aliases": [
+      "NONBORRES",
+      "non-borrowed reserves"
+    ],
+    "group": "Reserve aggregates"
+  },
+  {
+    "id": "borrow",
+    "name": "Total borrowings from the Federal Reserve",
+    "aliases": [
+      "BORROW",
+      "borrowed reserves",
+      "Fed borrowings"
+    ],
+    "group": "Reserve aggregates"
+  },
+  {
+    "id": "iorb",
+    "name": "Interest rate on reserve balances (IORB)",
+    "aliases": [
+      "IORB",
+      "IORB rate",
+      "interest on reserve balances"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "ioer",
+    "name": "Interest rate on excess reserves (IOER, discontinued)",
+    "aliases": [
+      "IOER",
+      "IOER",
+      "interest on excess reserves"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "iorr",
+    "name": "Interest rate on required reserves (IORR, discontinued)",
+    "aliases": [
+      "IORR",
+      "IORR",
+      "interest on required reserves"
+    ],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "rrpttld",
+    "name": "Total Fed reverse repo operations",
+    "aliases": [
+      "RRPTTLD",
+      "total RRP",
+      "total reverse repo",
+      "reverse repos total",
+      "overnight and term reverse repos"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "rrpontsyd",
+    "name": "Overnight reverse repo operations (ON RRP)",
+    "aliases": [
+      "RRPONTSYD",
+      "ON RRP",
+      "ONRRP",
+      "reverse repo",
+      "overnight RRP",
+      "overnight reverse repo facility"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "rrptmtsyd",
+    "name": "Term reverse repo operations",
+    "aliases": [
+      "RRPTMTSYD",
+      "term RRP",
+      "term reverse repos",
+      "term reverse repurchase agreements"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "shiller_cape",
+    "name": "Shiller CAPE ratio",
+    "aliases": [
+      "CAPE",
+      "CAPE ratio",
+      "Shiller PE",
+      "Shiller PE ratio",
+      "P/E10",
+      "cyclically adjusted price earnings ratio",
+      "S&P 500 CAPE"
+    ],
+    "group": "Market valuation"
+  },
+  {
+    "id": "cflmi_layoffs",
+    "name": "Chicago Fed · Layoffs and other separations rate",
+    "aliases": [
+      "Chicago Fed separation rate",
+      "Chicago Fed layoffs rate",
+      "Chicago Fed job separations"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_hiring",
+    "name": "Chicago Fed · Hiring rate for unemployed workers",
+    "aliases": [
+      "Chicago Fed hiring rate",
+      "Chicago Fed job finding rate",
+      "Chicago Fed unemployment outflow rate"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_fcr",
+    "name": "Chicago Fed · Flow-consistent unemployment rate",
+    "aliases": [
+      "Chicago Fed FCR",
+      "flow consistent unemployment",
+      "flow consistent unemployment rate"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_cps_separations",
+    "name": "Chicago Fed · CPS-derived job separation rate",
+    "aliases": [
+      "Chicago Fed CPS separation rate"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_cps_hiring",
+    "name": "Chicago Fed · CPS-derived job finding rate",
+    "aliases": [
+      "Chicago Fed CPS job finding rate"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_advance_16",
+    "name": "16th percentile · Chicago Fed advance unemployment forecast",
+    "aliases": [
+      "Chicago Fed advance UR 16th percentile",
+      "Chicago Fed advance UR p16"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_advance_25",
+    "name": "25th percentile · Chicago Fed advance unemployment forecast",
+    "aliases": [
+      "Chicago Fed advance UR 25th percentile",
+      "Chicago Fed advance UR p25"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_advance_50",
+    "name": "50th percentile · Chicago Fed advance unemployment forecast",
+    "aliases": [
+      "Chicago Fed advance UR 50th percentile",
+      "Chicago Fed advance UR p50"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_advance_75",
+    "name": "75th percentile · Chicago Fed advance unemployment forecast",
+    "aliases": [
+      "Chicago Fed advance UR 75th percentile",
+      "Chicago Fed advance UR p75"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_advance_84",
+    "name": "84th percentile · Chicago Fed advance unemployment forecast",
+    "aliases": [
+      "Chicago Fed advance UR 84th percentile",
+      "Chicago Fed advance UR p84"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_final_16",
+    "name": "16th percentile · Chicago Fed final unemployment forecast",
+    "aliases": [
+      "Chicago Fed final UR 16th percentile",
+      "Chicago Fed final UR p16"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_final_25",
+    "name": "25th percentile · Chicago Fed final unemployment forecast",
+    "aliases": [
+      "Chicago Fed final UR 25th percentile",
+      "Chicago Fed final UR p25"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_final_50",
+    "name": "50th percentile · Chicago Fed final unemployment forecast",
+    "aliases": [
+      "Chicago Fed final UR 50th percentile",
+      "Chicago Fed final UR p50"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_final_75",
+    "name": "75th percentile · Chicago Fed final unemployment forecast",
+    "aliases": [
+      "Chicago Fed final UR 75th percentile",
+      "Chicago Fed final UR p75"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_final_84",
+    "name": "84th percentile · Chicago Fed final unemployment forecast",
+    "aliases": [
+      "Chicago Fed final UR 84th percentile",
+      "Chicago Fed final UR p84"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_revised_16",
+    "name": "16th percentile · Chicago Fed revised unemployment forecast",
+    "aliases": [
+      "Chicago Fed revised UR 16th percentile",
+      "Chicago Fed revised UR p16"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_revised_25",
+    "name": "25th percentile · Chicago Fed revised unemployment forecast",
+    "aliases": [
+      "Chicago Fed revised UR 25th percentile",
+      "Chicago Fed revised UR p25"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_revised_50",
+    "name": "50th percentile · Chicago Fed revised unemployment forecast",
+    "aliases": [
+      "Chicago Fed revised UR 50th percentile",
+      "Chicago Fed revised UR p50"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_revised_75",
+    "name": "75th percentile · Chicago Fed revised unemployment forecast",
+    "aliases": [
+      "Chicago Fed revised UR 75th percentile",
+      "Chicago Fed revised UR p75"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_ur_revised_84",
+    "name": "84th percentile · Chicago Fed revised unemployment forecast",
+    "aliases": [
+      "Chicago Fed revised UR 84th percentile",
+      "Chicago Fed revised UR p84"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_official_u3",
+    "name": "BLS unemployment rate (unrounded) · Chicago Fed workbook",
+    "aliases": [
+      "Chicago Fed workbook unrounded unemployment rate",
+      "unrounded BLS unemployment rate"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_advance_hiring_rate_uw_contribution",
+    "name": "Chicago Fed advance UR forecast · Hiring contribution",
+    "aliases": [
+      "Chicago Fed advance Hiring contribution"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_advance_layoffs_other_seps_contribution",
+    "name": "Chicago Fed advance UR forecast · Separations contribution",
+    "aliases": [
+      "Chicago Fed advance Separations contribution"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_final_hiring_rate_uw_contribution",
+    "name": "Chicago Fed final UR forecast · Hiring contribution",
+    "aliases": [
+      "Chicago Fed final Hiring contribution"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "cflmi_final_layoffs_other_seps_contribution",
+    "name": "Chicago Fed final UR forecast · Separations contribution",
+    "aliases": [
+      "Chicago Fed final Separations contribution"
+    ],
+    "group": "Chicago Fed labor market indicators"
+  },
+  {
+    "id": "treasury_term_premium_10y",
+    "name": "10-year Treasury term premium (ACM)",
+    "aliases": [
+      "term premium",
+      "ACM term premium",
+      "10-year term premium",
+      "10y term premium"
+    ],
+    "group": "Yield curve spreads"
+  },
+  {
+    "id": "nfci",
+    "name": "National Financial Conditions Index (NFCI)",
+    "aliases": [
+      "NFCI",
+      "Chicago Fed financial conditions"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "anfci",
+    "name": "Adjusted National Financial Conditions Index (ANFCI)",
+    "aliases": [
+      "ANFCI",
+      "adjusted financial conditions"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "ofr_financial_stress",
+    "name": "OFR Financial Stress Index",
+    "aliases": [
+      "financial stress",
+      "market stress",
+      "financial stress index",
+      "OFR FSI"
+    ],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "mortgage_rate_30y",
+    "name": "30-year fixed mortgage rate",
+    "aliases": [
+      "30yr mortgage",
+      "30y mortgage rate",
+      "30-year mortgage",
+      "mortgage rate",
+      "mortgage rates"
+    ],
+    "group": "Mortgage rates"
+  },
+  {
+    "id": "mortgage_rate_15y",
+    "name": "15-year fixed mortgage rate",
+    "aliases": [
+      "15yr mortgage",
+      "15y mortgage rate",
+      "15-year mortgage"
+    ],
+    "group": "Mortgage rates"
+  },
+  {
+    "id": "redfin_existing_home_sales",
+    "name": "Existing home sales (Redfin)",
+    "aliases": [
+      "existing home sales",
+      "existing house sales",
+      "existing homes sold",
+      "home resales",
+      "redfin existing home sales"
+    ],
+    "group": "Housing market"
+  },
+  {
+    "id": "lns12032194",
+    "name": "Employed part time for economic reasons",
+    "aliases": [
+      "PTER",
+      "involuntary PT",
+      "involuntary part-time employment"
+    ],
+    "group": "Labor market"
+  },
+  {
+    "id": "commodity_brent",
+    "name": "Brent crude oil",
+    "aliases": [
+      "brent",
+      "brent oil",
+      "brent prices"
+    ],
+    "group": "Energy commodities"
+  },
+  {
+    "id": "commodity_wti",
+    "name": "WTI crude oil",
+    "aliases": [
+      "wti",
+      "oil prices",
+      "crude oil prices",
+      "west texas intermediate"
+    ],
+    "group": "Energy commodities"
+  },
+  {
+    "id": "commodity_natural_gas",
+    "name": "Henry Hub natural gas",
+    "aliases": [
+      "natural gas",
+      "henry hub",
+      "natural gas prices"
+    ],
+    "group": "Energy commodities"
+  },
+  {
+    "id": "commodity_coal",
+    "name": "Australian thermal coal",
+    "aliases": [
+      "coal",
+      "coal price"
+    ],
+    "group": "Energy commodities"
+  },
+  {
+    "id": "commodity_gold",
+    "name": "Gold",
+    "aliases": [
+      "gold price",
+      "gold prices",
+      "spot gold"
+    ],
+    "group": "Metals"
+  },
+  {
+    "id": "commodity_silver",
+    "name": "Silver",
+    "aliases": [
+      "silver price",
+      "silver prices",
+      "spot silver"
+    ],
+    "group": "Metals"
+  },
+  {
+    "id": "commodity_copper",
+    "name": "Copper",
+    "aliases": [
+      "copper price",
+      "copper prices"
+    ],
+    "group": "Metals"
+  },
+  {
+    "id": "commodity_aluminum",
+    "name": "Aluminum",
+    "aliases": [
+      "aluminium price",
+      "aluminum prices"
+    ],
+    "group": "Metals"
+  },
+  {
+    "id": "commodity_iron",
+    "name": "Iron ore",
+    "aliases": [
+      "iron ore price",
+      "iron ore prices"
+    ],
+    "group": "Metals"
+  },
+  {
+    "id": "commodity_platinum",
+    "name": "Platinum",
+    "aliases": [
+      "platinum price",
+      "platinum prices"
+    ],
+    "group": "Metals"
+  },
+  {
+    "id": "commodity_wheat",
+    "name": "U.S. hard red winter wheat",
+    "aliases": [
+      "wheat",
+      "wheat price"
+    ],
+    "group": "Agricultural commodities"
+  },
+  {
+    "id": "commodity_corn",
+    "name": "Corn (maize)",
+    "aliases": [
+      "corn",
+      "corn price",
+      "maize price"
+    ],
+    "group": "Agricultural commodities"
+  },
+  {
+    "id": "commodity_soybeans",
+    "name": "Soybeans",
+    "aliases": [
+      "soybean price",
+      "soy prices"
+    ],
+    "group": "Agricultural commodities"
+  },
+  {
+    "id": "commodity_coffee",
+    "name": "Arabica coffee",
+    "aliases": [
+      "coffee price",
+      "coffee prices"
+    ],
+    "group": "Agricultural commodities"
+  },
+  {
+    "id": "commodity_cocoa",
+    "name": "Cocoa",
+    "aliases": [
+      "cocoa price",
+      "cocoa prices"
+    ],
+    "group": "Agricultural commodities"
+  },
+  {
+    "id": "commodity_index_all",
+    "name": "Commodity price index",
+    "aliases": [
+      "commodities",
+      "commodity index",
+      "all commodity prices"
+    ],
+    "group": "Commodity indexes"
+  },
+  {
+    "id": "commodity_index_energy",
+    "name": "Energy commodity price index",
+    "aliases": [
+      "energy commodity prices",
+      "energy commodities index"
+    ],
+    "group": "Commodity indexes"
+  },
+  {
+    "id": "commodity_index_nonenergy",
+    "name": "Non-energy commodity price index",
+    "aliases": [
+      "non energy commodities",
+      "nonenergy index"
+    ],
+    "group": "Commodity indexes"
+  },
+  {
+    "id": "commodity_index_agriculture",
+    "name": "Agricultural commodity price index",
+    "aliases": [
+      "agriculture prices",
+      "agricultural commodities index"
+    ],
+    "group": "Commodity indexes"
+  },
+  {
+    "id": "commodity_index_metals",
+    "name": "Metals and minerals price index",
+    "aliases": [
+      "industrial metal prices",
+      "metals index"
+    ],
+    "group": "Commodity indexes"
+  },
+  {
+    "id": "commodity_index_precious",
+    "name": "Precious metals price index",
+    "aliases": [
+      "precious metals prices",
+      "precious metals index"
+    ],
+    "group": "Commodity indexes"
+  },
+  {
+    "id": "dtwexbgs",
+    "name": "Nominal broad U.S. dollar index",
+    "aliases": [
+      "dollar index",
+      "broad dollar",
+      "us dollar strength",
+      "trade weighted dollar",
+      "trade weighted exchange rate",
+      "US trade weighted exchange rate",
+      "trade weighted US exchange rate",
+      "trade weighted US dollar",
+      "nominal effective exchange rate",
+      "NEER",
+      "nominal trade weighted exchange rate"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "rtwexbgs",
+    "name": "Real broad U.S. dollar index",
+    "aliases": [
+      "real trade weighted exchange rate",
+      "real US trade weighted exchange rate",
+      "real effective exchange rate",
+      "REER",
+      "real trade weighted dollar",
+      "real broad dollar",
+      "inflation adjusted trade weighted dollar"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dtwexafegs",
+    "name": "Nominal dollar index · Advanced foreign economies",
+    "aliases": [
+      "AFE dollar index",
+      "trade weighted dollar advanced economies",
+      "advanced economies dollar index"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "rtwexafegs",
+    "name": "Real dollar index · Advanced foreign economies",
+    "aliases": [
+      "real AFE dollar index"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dtwexemegs",
+    "name": "Nominal dollar index · Emerging market economies",
+    "aliases": [
+      "EME dollar index",
+      "trade weighted dollar emerging markets",
+      "emerging markets dollar index"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "rtwexemegs",
+    "name": "Real dollar index · Emerging market economies",
+    "aliases": [
+      "real EME dollar index"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dexuseu",
+    "name": "U.S. dollars per euro",
+    "aliases": [
+      "eur usd",
+      "euro dollar",
+      "dollars per euro"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dexjpus",
+    "name": "Japanese yen per U.S. dollar",
+    "aliases": [
+      "usd jpy",
+      "dollar yen",
+      "yen exchange rate"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dexusuk",
+    "name": "U.S. dollars per British pound",
+    "aliases": [
+      "gbp usd",
+      "pound dollar",
+      "sterling exchange rate"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dexcaus",
+    "name": "Canadian dollars per U.S. dollar",
+    "aliases": [
+      "usd cad",
+      "dollar canada",
+      "canadian dollar exchange rate"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dexszus",
+    "name": "Swiss francs per U.S. dollar",
+    "aliases": [
+      "usd chf",
+      "dollar swiss franc",
+      "swiss franc exchange rate"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "dexchus",
+    "name": "Chinese yuan per U.S. dollar",
+    "aliases": [
+      "usd cny",
+      "dollar yuan",
+      "yuan exchange rate"
+    ],
+    "group": "Dollar & exchange rates"
+  },
+  {
+    "id": "walcl",
+    "name": "Federal Reserve total assets",
+    "aliases": [
+      "fed balance sheet",
+      "fed assets",
+      "fed balance sheet size"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "wresbal",
+    "name": "Reserve balances with Federal Reserve Banks",
+    "aliases": [
+      "bank reserves",
+      "fed reserve balances",
+      "reserve balances at the fed"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "wshomcb",
+    "name": "Federal Reserve holdings of mortgage-backed securities",
+    "aliases": [
+      "fed mbs holdings",
+      "fed mortgage holdings",
+      "fed mortgage backed securities"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "wshotsl",
+    "name": "Federal Reserve holdings of Treasury securities",
+    "aliases": [
+      "fed treasury holdings",
+      "treasuries on fed balance sheet",
+      "fed holdings of treasuries"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "wlrral",
+    "name": "Total reverse repo liabilities · Fed balance sheet",
+    "aliases": [
+      "Fed reverse repo liabilities",
+      "Fed balance sheet reverse repos",
+      "total Fed reverse repos outstanding"
+    ],
+    "group": "Fed balance sheet"
+  },
+  {
+    "id": "fl152090005",
+    "name": "Household and nonprofit net worth",
+    "aliases": [
+      "household wealth",
+      "household net worth",
+      "aggregate household wealth",
+      "TNWBSHNO",
+      "FL152090005.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "fl152000005",
+    "name": "Household and nonprofit total assets",
+    "aliases": [
+      "household assets",
+      "FL152000005.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "fl154190005",
+    "name": "Household and nonprofit total liabilities",
+    "aliases": [
+      "household liabilities",
+      "FL154190005.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "fl154090005",
+    "name": "Household and nonprofit financial assets",
+    "aliases": [
+      "household financial assets",
+      "FL154090005.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "lm155035015",
+    "name": "Household owner-occupied real estate value",
+    "aliases": [
+      "household housing wealth",
+      "household real estate value",
+      "LM155035015.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "fl155035065",
+    "name": "Household owners’ equity in real estate",
+    "aliases": [
+      "household home equity",
+      "home equity",
+      "FL155035065.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "fl155035066",
+    "name": "Home equity as a share of household real estate value",
+    "aliases": [
+      "home equity percentage",
+      "FL155035066.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "fl152090006",
+    "name": "Household and nonprofit net worth as a share of disposable income",
+    "aliases": [
+      "wealth to income ratio",
+      "household wealth as a percent of disposable income",
+      "FL152090006.Q"
+    ],
+    "group": "Household wealth"
+  },
+  {
+    "id": "dfa_toppt1_level",
+    "name": "Household net worth held by the top 0.1%",
+    "aliases": [
+      "top 0.1% wealth",
+      "top 0.1% net worth"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_toppt1_share",
+    "name": "Share of household wealth held by the top 0.1%",
+    "aliases": [
+      "top 0.1% wealth share",
+      "wealth share of the top 0.1%"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_remainingtop1_level",
+    "name": "Household net worth held by the next 0.9%",
+    "aliases": [
+      "next 0.9% wealth",
+      "next 0.9% net worth"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_remainingtop1_share",
+    "name": "Share of household wealth held by the next 0.9%",
+    "aliases": [
+      "next 0.9% wealth share",
+      "wealth share of the next 0.9%"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_next9_level",
+    "name": "Household net worth held by the next 9%",
+    "aliases": [
+      "next 9% wealth",
+      "next 9% net worth"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_next9_share",
+    "name": "Share of household wealth held by the next 9%",
+    "aliases": [
+      "next 9% wealth share",
+      "wealth share of the next 9%"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_next40_level",
+    "name": "Household net worth held by the middle 40%",
+    "aliases": [
+      "middle 40% wealth",
+      "middle 40% net worth"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_next40_share",
+    "name": "Share of household wealth held by the middle 40%",
+    "aliases": [
+      "middle 40% wealth share",
+      "wealth share of the middle 40%"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_bottom50_level",
+    "name": "Household net worth held by the bottom 50%",
+    "aliases": [
+      "bottom 50% wealth",
+      "bottom 50% net worth"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_bottom50_share",
+    "name": "Share of household wealth held by the bottom 50%",
+    "aliases": [
+      "bottom 50% wealth share",
+      "wealth share of the bottom 50%"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_top1_level",
+    "name": "Household net worth held by the top 1%",
+    "aliases": [
+      "top 1% wealth",
+      "top 1% net worth"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "dfa_top1_share",
+    "name": "Share of household wealth held by the top 1%",
+    "aliases": [
+      "top 1% wealth share",
+      "wealth share of the top 1%"
+    ],
+    "group": "Wealth distribution"
+  },
+  {
+    "id": "bopgstb",
+    "name": "U.S. trade balance",
+    "aliases": [
+      "trade balance",
+      "monthly trade balance",
+      "trade deficit",
+      "US trade deficit",
+      "goods and services trade balance",
+      "headline trade balance",
+      "BOPGSTB"
+    ],
+    "group": "International trade"
+  },
+  {
+    "id": "trade_balance_ex_gold",
+    "name": "U.S. trade balance excluding gold",
+    "aliases": [
+      "trade balance excluding gold",
+      "trade balance without gold",
+      "trade deficit ex gold"
+    ],
+    "group": "International trade"
+  },
+  {
+    "id": "trade_balance_ex_gold_oil",
+    "name": "U.S. trade balance excluding gold and excess oil exports",
+    "aliases": [
+      "trade balance excluding gold and oil",
+      "trade balance excluding gold and oil export increase",
+      "trade deficit excluding gold and excess oil exports"
+    ],
+    "group": "International trade"
+  },
+  {
+    "id": "ai_sensitive_imports",
+    "name": "AI-sensitive imports",
+    "aliases": [
+      "imports exposed to data centers",
+      "AI-related imports",
+      "data center imports",
+      "AI-sensitive imports",
+      "imports exposed to AI"
+    ],
+    "group": "International trade"
+  },
+  {
+    "id": "credit_card_delinquency",
+    "name": "Credit card loan delinquency rate · Commercial banks",
+    "aliases": [],
+    "group": "Credit & financial conditions"
+  },
+  {
+    "id": "corporate_profits",
+    "name": "Corporate profits from current production",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "corporate_profits_after_tax",
+    "name": "Corporate profits after tax",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "current_account",
+    "name": "U.S. current account balance",
+    "aliases": [],
+    "group": "International trade"
+  },
+  {
+    "id": "foreign_direct_investment",
+    "name": "Foreign direct investment in the U.S.",
+    "aliases": [],
+    "group": "International trade"
+  },
+  {
+    "id": "import_fuel_prices",
+    "name": "Import prices · Fuels and lubricants",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "import_fuel_prices_yoy",
+    "name": "Import prices · Fuels and lubricants · 12-month change",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "import_air_fares",
+    "name": "Import prices · Air passenger fares",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "import_air_fares_yoy",
+    "name": "Import prices · Air passenger fares · 12-month change",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "export_prices",
+    "name": "Export prices · All goods",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "export_prices_yoy",
+    "name": "Export prices · All goods · 12-month change",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "ppi_energy",
+    "name": "Producer prices · Final demand energy",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "ppi_energy_yoy",
+    "name": "Producer prices · Final demand energy · 12-month change",
+    "aliases": [],
+    "group": "Producer & trade prices"
+  },
+  {
+    "id": "household_income_gini",
+    "name": "Household money income · Gini ratio",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "prs85006173",
+    "name": "Nonfarm business labor share",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "philly_fed_expected_hiring",
+    "name": "Philadelphia Fed manufacturers expecting higher employment",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "weekly_earnings_white",
+    "name": "Median weekly earnings · White",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "weekly_earnings_black",
+    "name": "Median weekly earnings · Black or African American",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "weekly_earnings_asian",
+    "name": "Median weekly earnings · Asian",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "weekly_earnings_hispanic",
+    "name": "Median weekly earnings · Hispanic or Latino",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "telework_workers",
+    "name": "People who teleworked for pay",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "telework_share",
+    "name": "Share of people at work who teleworked",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "telework_all_hours",
+    "name": "Share of people at work who teleworked all hours",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "paid_vacation_access",
+    "name": "Access to paid vacation",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "paid_sick_leave_access",
+    "name": "Access to paid sick leave",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "paid_holidays_access",
+    "name": "Access to paid holidays",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "retirement_plan_access",
+    "name": "Access to employer retirement benefits",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "retirement_plan_participation",
+    "name": "Participation in employer retirement benefits",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "private_gross_job_gains",
+    "name": "Private-sector gross job gains",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "private_gross_job_losses",
+    "name": "Private-sector gross job losses",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "oil_gas_hourly_pay",
+    "name": "Average hourly pay · Oil and gas extraction",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "oil_gas_production_pay",
+    "name": "Average hourly pay · Oil and gas extraction production workers",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "rstar_ny_fed",
+    "name": "U.S. neutral real interest rate · HLW",
+    "aliases": [],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "rstar_ny_fed_lw",
+    "name": "U.S. neutral real interest rate · LW",
+    "aliases": [],
+    "group": "Policy & funding rates"
+  },
+  {
+    "id": "spf_payroll_current",
+    "name": "Expected monthly payroll gains · current quarter",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "spf_payroll_next",
+    "name": "Expected monthly payroll gains · next quarter",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "spf_payroll_two",
+    "name": "Expected monthly payroll gains · two quarters ahead",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "spf_payroll_three",
+    "name": "Expected monthly payroll gains · three quarters ahead",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "spf_payroll_four",
+    "name": "Expected monthly payroll gains · four quarters ahead",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "outdoor_real_value",
+    "name": "Outdoor recreation · Real value added",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "outdoor_nominal_value",
+    "name": "Outdoor recreation · Nominal value added",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "outdoor_gdp_share",
+    "name": "Outdoor recreation · Share of GDP",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "outdoor_boating_gdp_share",
+    "name": "Boating and fishing · Share of GDP",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "noaa_enso_oni",
+    "name": "El Niño / La Niña · Oceanic Niño Index",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "household_income_share_1",
+    "name": "Share of household income · Lowest fifth",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "household_income_share_2",
+    "name": "Share of household income · Second fifth",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "household_income_share_3",
+    "name": "Share of household income · Middle fifth",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "household_income_share_4",
+    "name": "Share of household income · Fourth fifth",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "household_income_share_5",
+    "name": "Share of household income · Highest fifth",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "household_income_share_6",
+    "name": "Share of household income · Top 5 percent",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "employee_share_national_income",
+    "name": "Employee compensation as a share of national income",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "human_capital_investment_cost",
+    "name": "Human capital investment · Cost-based research estimate",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "human_capital_investment_income",
+    "name": "Human capital investment · Income-based research estimate",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "human_capital_gdp_cost",
+    "name": "Real GDP with human capital · Cost-based research estimate",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "human_capital_gdp_income",
+    "name": "Real GDP with human capital · Income-based research estimate",
+    "aliases": [],
+    "group": "Economy & industries"
+  },
+  {
+    "id": "median_job_tenure",
+    "name": "Median years with current employer",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "displaced_reemployment_rate",
+    "name": "Reemployment of long-tenured displaced workers",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "families_with_unemployed_member",
+    "name": "Families with an unemployed member",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "families_with_unemployed_share",
+    "name": "Share of families with an unemployed member",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "us_mne_affiliate_employment",
+    "name": "U.S. multinationals · Employment at foreign affiliates",
+    "aliases": [],
+    "group": "International trade"
+  },
+  {
+    "id": "us_mne_affiliate_capex",
+    "name": "U.S. multinationals · Capital expenditures at foreign affiliates",
+    "aliases": [],
+    "group": "International trade"
+  },
+  {
+    "id": "bls_projection_total",
+    "name": "Total employment · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_self_employed",
+    "name": "Self-employed workers · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_wage_salary",
+    "name": "Total wage and salary employment · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_agriculture",
+    "name": "Agriculture, forestry, fishing and hunting · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_mining",
+    "name": "Mining, quarrying, and oil and gas extraction · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_utilities",
+    "name": "Utilities · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_construction",
+    "name": "Construction · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_manufacturing",
+    "name": "Manufacturing · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_wholesale",
+    "name": "Wholesale trade · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_retail",
+    "name": "Retail trade · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_transportation",
+    "name": "Transportation and warehousing · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_information",
+    "name": "Information · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_finance",
+    "name": "Finance and insurance · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_real_estate",
+    "name": "Real estate and rental and leasing · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_professional",
+    "name": "Professional, scientific and technical services · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_management",
+    "name": "Management of companies and enterprises · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_administrative",
+    "name": "Administrative and waste services · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_education",
+    "name": "Private educational services · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_healthcare",
+    "name": "Private health care and social assistance · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_arts",
+    "name": "Arts, entertainment and recreation · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_accommodation",
+    "name": "Accommodation and food services · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_other_services",
+    "name": "Other services · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_federal",
+    "name": "Federal government · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  },
+  {
+    "id": "bls_projection_state_local",
+    "name": "State and local government · 2035 employment projection",
+    "aliases": [],
+    "group": "Labor market"
+  }
+]

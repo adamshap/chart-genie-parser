@@ -1,0 +1,292 @@
+{
+  "lns11300060": [
+    "prime age LFPR",
+    "prime age participation",
+    "25-54 participation rate"
+  ],
+  "lns12300060": [
+    "prime age EPOP",
+    "prime age employment/pop",
+    "employment share ages 25-54"
+  ],
+  "lns14000060": [
+    "prime age jobless rate",
+    "25-54 unemployment rate"
+  ],
+  "lns13000060": [
+    "prime age unemployed count",
+    "number unemployed ages 25-54"
+  ],
+  "emratio": [
+    "overall EPOP",
+    "total employment/pop"
+  ],
+  "civpart": [
+    "overall LFPR",
+    "total participation rate"
+  ],
+  "lns14000012": [
+    "teen jobless rate",
+    "teen unemployment rate"
+  ],
+  "u6rate": [
+    "U-6 underemployment",
+    "broad U6 rate"
+  ],
+  "uemp27ov": [
+    "27+ weeks unemployed count",
+    "number jobless 27+ weeks"
+  ],
+  "longterm_share": [
+    "long term share of unemployed",
+    "27+ week share of unemployed"
+  ],
+  "uempmed": [
+    "median jobless spell",
+    "median weeks out of work"
+  ],
+  "uempmean": [
+    "mean jobless spell",
+    "average weeks unemployed"
+  ],
+  "uemplt5": [
+    "jobless under 5 weeks count",
+    "number unemployed under 5 weeks"
+  ],
+  "icsa": [
+    "initial UI claims",
+    "new jobless claims"
+  ],
+  "ccsa": [
+    "continuing UI claims",
+    "continued jobless claims"
+  ],
+  "initial_claims_per_1000": [
+    "initial claims per 1000",
+    "new claims per thousand payroll jobs"
+  ],
+  "nilfwjn": [
+    "NILF want job now",
+    "outside labor force want job"
+  ],
+  "awhaetp": [
+    "private avg workweek",
+    "average hours all private workers"
+  ],
+  "jtsqur": [
+    "JOLTS quits pct",
+    "overall quits rate"
+  ],
+  "jtsqul": [
+    "JOLTS quits count",
+    "number quitting JOLTS"
+  ],
+  "jtsldr": [
+    "JOLTS layoff rate",
+    "layoffs and discharges pct"
+  ],
+  "jtsldl": [
+    "JOLTS layoff count",
+    "layoffs and discharges count"
+  ],
+  "jtshir": [
+    "JOLTS hiring rate",
+    "hires pct JOLTS"
+  ],
+  "jtshil": [
+    "JOLTS hires count",
+    "number hired JOLTS"
+  ],
+  "jtsjol": [
+    "total vacancies count",
+    "JOLTS openings count"
+  ],
+  "jtsjor": [
+    "overall vacancy rate",
+    "JOLTS openings pct"
+  ],
+  "sahmrealtime": [
+    "real time Sahm rule",
+    "Sahm recession signal"
+  ],
+  "uspriv_change": [
+    "private payroll gain",
+    "private jobs monthly change"
+  ],
+  "payems_change": [
+    "nonfarm payroll gain",
+    "monthly payroll adds"
+  ],
+  "ces0500000003": [
+    "private AHE",
+    "all private hourly earnings"
+  ],
+  "eciwag": [
+    "private wage ECI",
+    "private ECI wages"
+  ],
+  "zillow_zori": [
+    "Zillow rent index",
+    "Zillow observed rents"
+  ],
+  "cpi_oer": [
+    "CPI owners equivalent rent",
+    "owners equiv rent CPI"
+  ],
+  "cpi_rent": [
+    "CPI primary rent",
+    "tenant rent CPI"
+  ],
+  "cpi_shelter": [
+    "CPI shelter prices",
+    "shelter inflation CPI"
+  ],
+  "cpi_ex_shelter": [
+    "CPI excluding shelter",
+    "CPI without shelter"
+  ],
+  "sticky_cpi": [
+    "sticky price CPI",
+    "Atlanta sticky prices"
+  ],
+  "flexible_cpi": [
+    "flex price CPI",
+    "Atlanta flexible prices"
+  ],
+  "core_sticky_cpi": [
+    "core sticky prices CPI",
+    "sticky core CPI"
+  ],
+  "core_flexible_cpi": [
+    "core flex prices CPI",
+    "flexible core CPI"
+  ],
+  "median_cpi": [
+    "Cleveland median CPI",
+    "median consumer price index"
+  ],
+  "trimmed_cpi": [
+    "Cleveland trimmed CPI",
+    "trimmed mean CPI"
+  ],
+  "median_pce": [
+    "Cleveland median PCE",
+    "median PCE inflation"
+  ],
+  "market_core": [
+    "market based core PCE",
+    "core market PCE"
+  ],
+  "cyclical_pce": [
+    "cyclical PCE prices",
+    "cyclical PCE inflation"
+  ],
+  "acyclical_pce": [
+    "acyclical PCE prices",
+    "acyclical PCE inflation"
+  ],
+  "cpi_core_goods": [
+    "CPI core merchandise",
+    "core goods CPI"
+  ],
+  "ppi": [
+    "final demand PPI",
+    "producer prices final demand"
+  ],
+  "ppi_core": [
+    "PPI ex food energy trade",
+    "PPI less food energy trade"
+  ],
+  "import_nonfuel": [
+    "nonfuel import prices",
+    "import prices ex fuels"
+  ],
+  "import_prices": [
+    "all goods import prices",
+    "total import price index"
+  ],
+  "exp_ny_1": [
+    "NY Fed 1y inflation",
+    "SCE year ahead inflation"
+  ],
+  "exp_ny_3": [
+    "NY Fed 3y inflation",
+    "SCE three year inflation"
+  ],
+  "exp_mich_1": [
+    "UMich 1y inflation",
+    "Michigan year ahead inflation"
+  ],
+  "exp_mich_5_10": [
+    "UMich 5-10y inflation",
+    "Michigan long run inflation"
+  ],
+  "exp_spf_pce_10": [
+    "SPF 10y PCE",
+    "SPF long run PCE inflation"
+  ],
+  "exp_spf_cpi_10": [
+    "SPF 10y CPI",
+    "SPF long run CPI inflation"
+  ],
+  "exp_market_5_5": [
+    "5y5y forward inflation",
+    "5y5y inflation comp"
+  ],
+  "exp_bie": [
+    "Atlanta BIE",
+    "Atlanta business unit cost expectations"
+  ],
+  "gdp_prices": [
+    "GDP price index",
+    "GDP prices BEA"
+  ],
+  "pce_contrib_headline_food": [
+    "food contrib headline PCE",
+    "food contribution to headline PCE"
+  ],
+  "cpi_contrib_headline_food": [
+    "food contrib headline CPI",
+    "food contribution to headline CPI"
+  ],
+  "pce_breadth_weighted_lt0": [
+    "PCE negative breadth weighted",
+    "PCE share falling exp weighted"
+  ],
+  "cpi_breadth_raw_lt0": [
+    "CPI negative breadth unweighted",
+    "CPI share falling equal weight"
+  ],
+  "real_private_final": [
+    "real private domestic final sales",
+    "real sales to private domestic buyers"
+  ],
+  "real_domestic_final": [
+    "real domestic final sales",
+    "real final sales to domestic buyers"
+  ],
+  "census_idea": [
+    "Census IDEA index",
+    "Census economic activity gauge"
+  ],
+  "gdpnow_atlanta": [
+    "Atlanta GDP tracker",
+    "Atlanta GDPNow"
+  ],
+  "gdpnow_ny": [
+    "NY Fed GDP tracker",
+    "NY Fed staff GDP nowcast"
+  ],
+  "output_gap": [
+    "CBO output gap",
+    "GDP gap vs CBO potential"
+  ],
+  "federal_tariffs": [
+    "federal customs receipts",
+    "US customs duties revenue"
+  ],
+  "federal_medicare_outlays": [
+    "federal Medicare spending",
+    "Medicare budget outlays"
+  ]
+}

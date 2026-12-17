@@ -1,0 +1,13 @@
+"use strict";
+const assert=require('node:assert/strict');
+const {request}=require('../axis-requests.cjs');
+assert.deepEqual(request('have the axis go from -2.5 to 7.5'),{action:'yAxisBounds',axis:'default',min:-2.5,max:7.5});
+assert.deepEqual(request('could u left axis: -2.5 to 7.5 please'),{action:'yAxisBounds',axis:'left',min:-2.5,max:7.5});
+assert.equal(request('make the axis shorter').action,'axisClarification');
+assert.equal(request('increase the axis').action,'axisClarification');
+assert.equal(request('make the axis range 20% shorter').factor,0.8);
+assert.equal(request('set the y-axis numbers to 18 px').action,'axisTickFont');
+assert.equal(request('label the y-axis to "Real–time GDP, 2020 = 100"').text,'Real–time GDP, 2020 = 100');
+assert.equal(request('can u plot core PCE on the x axis?').series,'core PCE');
+for(const text of ['show since 2014','show 16-month change annualized','make the x axis go from 2010 to 2020','show axis manufacturing'])assert.equal(request(text),null,text);
+console.log('Conversational axis requests preserve numeric limits, quoted labels and chart context.');
