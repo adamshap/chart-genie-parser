@@ -41,4 +41,19 @@ assert.deepEqual(parser.split("index to 100 in 2020"), ["index to 100 in 2020"])
 for (const [text, id] of [["gini coefficient", "household_income_gini"], ["interest payments on the debt", "federal_net_interest"],
   ["net worth of households", "fl152090005"]])
   assert.equal(parse(text)?.series, "[" + id + "]", text);
+const rewrite = parser.rewrite;
+for (const [text, expected] of [["yoy change", "12 month change"], ["change from a year ago", "12 month change"],
+  ["monthly change", "1 month change"], ["show the change", "change it"], ["change", "change it"], ["in levels", "change to levels"],
+  ["show the level", "change to levels"], ["replace with core cpi", "swap to core cpi"],
+  ["inflation since covid", "inflation since 2020"], ["show only since covid", "show since 2020"],
+  ["unemployment during the great recession", "unemployment from 2007 to 2009"],
+  ["jobless rate since the great recession", "jobless rate since 2007"], ["inflation during covid", "inflation from 2020 to 2021"],
+  ["is unemployment rising", "show unemployment over the last 3 years"],
+  ["black vs white unemployment", "black unemployment rate vs white unemployment rate"],
+  ["spread between 10 year and 3 month", "10 year minus 3 month"], ["10 year minus 2 year", "10 year minus 2 year"], ["UR HS-only since 2020", "UR HS-only since 2020"],
+  ["10y minus fed funds", "10 year treasury yield minus fed funds rate"],
+  
+  ["cpi less shelter", "cpi less shelter"], ["pce less food and energy", "pce less food and energy"],
+  ["label it \"since covid\"", "label it \"since covid\""], ["show core pce", "show core pce"]])
+  assert.equal(rewrite(text), expected, text);
 console.log("Everyday phrasing checks passed.");

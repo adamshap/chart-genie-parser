@@ -719,7 +719,11 @@ module.exports={
       "federal revenues",
       "federal tax receipts",
       "federal tax revenue",
-      "government revenue"
+      "government revenue",
+      "tax revenue",
+      "tax revenues",
+      "tax receipts",
+      "tax collections"
     ],
     "federal_outlays": [
       "federal outlays",
