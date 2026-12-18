@@ -40,7 +40,7 @@ test("20,000 distinct path comparisons with independently specified date targets
     for (const form of ["%","please %","can you %?","could you % for me?","would you % please?",
       "I'd like to %","I want to %","let's %","now %","pls % instead"]) {
       const text=form.replace("%",frame.replace("@",date));
-      const expected={action:"pathComparison",...target};
+      const expected={action:"pathComparison",...target,...(/^(?:overlay|add) /.test(frame)?{append:true}:{})};
       requests.add(text.toLowerCase());
       assert.deepEqual(parser.pathComparison(text,true),expected,text);
       if (i>=32) {
@@ -60,4 +60,19 @@ test("context, short requests, mixed intents and safeguards",()=>{
     ["move the comparison back six weeks",{days:42}],["as of 2025-06-15",{asOf:"2025-06-15"}],
     ["how does this compare to a year ago?",{months:12}],["reset the comparison",{months:1}]])
     assert.deepEqual(parser.pathComparison(t,true),{action:"pathComparison",...v},t);
+});
+
+test("multiple dates, grouped horizons, and additions stay together",()=>{
+  const expected={action:"pathComparison",comparisons:[{months:1},{months:3},{months:6}]};
+  for (const text of ["compare the fed funds path with 1, 3 and 6 months ago",
+    "market implied path vs a month ago, three months ago, and six months ago",
+    "compare fed funds paths from one, three and six months ago"]) {
+    assert.deepEqual(parser.split(text),[text]);
+    assert.deepEqual(parser.parse(text),expected);
+  }
+  assert.deepEqual(parser.pathComparison("add June 13, 2025 and Feb. 29, 2024",true),
+    {action:"pathComparison",append:true,comparisons:[{asOf:"2025-06-13"},{asOf:"2024-02-29"}]});
+  assert.deepEqual(parser.pathComparison("also add a year ago",true),{action:"pathComparison",append:true,months:12});
+  assert.equal(parser.pathComparison("add three months ago",false),undefined);
+  assert.equal(parser.pathComparison("compare with last month and add CPI",true),undefined);
 });
