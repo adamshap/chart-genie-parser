@@ -63,9 +63,9 @@ for (const [text,operation] of [
   ["is the labor market cooling","choice"],["prime-age participation women","choice"],
   ["unemployment rate monthly change","points"],["add the 10 year","addTen"],
   ["real terms","real"],["show the spread instead","gap"],["as a rate","rates"],
-  ["unemployment in Texas","decline"],["Ohio unemployment rate","decline"],
+  ["unemployment in Texas","plot"],["Ohio unemployment rate","plot"],
   ["GDP in China","decline"],["who is the Fed chair?","decline"],
-  ["case-shiller home price index","decline"],["potential GDP","decline"]
+  ["case-shiller home price index","decline"],["potential GDP","plot"]
 ]) {
   assert.deepEqual(parser.split(text),[text],text);
   assert.equal(parser.resolveWording(text).operation,operation,text);

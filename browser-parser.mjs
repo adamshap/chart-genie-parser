@@ -116,12 +116,13 @@ const wordNumbers = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nin
 const periodStart = /^(?:\d{4}\b|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.? \d{4}\b|(?:the )?(?:last|past) \d+ (?:years?|months?|quarters?)\b)/i;
 // Route exact requests before approximate names can turn an edit or a missing
 // geography into an unrelated series. The dashboard resolves current-chart IDs.
-const states = new Set(("alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia").split("|"));
+import {coverageIntent} from "./coverage-intents.mjs";
 function chartIntent(text) {
   if (!text || /["“”]/.test(text)) return;
   const q=text.trim().toLowerCase().replace(/[’']/g,"").replace(/[‐‑–—-]/g," ")
     .replace(/[.!?]+$/,"").replace(/\s+/g," ").replace(/^(?:please |(?:can|could|would) (?:you|u) )+/,"")
     .replace(/^(?:show|plot|graph|chart|display)(?: me)? /,"").replace(/^the /,"").replace(/ please$/,"");
+  const coverage=coverageIntent(q);if(coverage)return coverage;
   const plan=(operation,options={})=>({action:"guidedChart",operation,...options});
   const decline=reason=>plan("decline",{reason});
   const plot=(id,rate,options)=>plan("plot",{id,rate,...options});
@@ -129,12 +130,10 @@ function chartIntent(text) {
   if (/^consumer price index for all urban consumers(?: \(cpi u\))?$/.test(q)) return plot("cpi","year");
   const level=q.match(/^(?:headline )?cpi(?: price)?(?: index)? (?:level|in levels|not percent change)(?: since ((?:19|20)\d{2}))?$/);
   if (level) return plot("cpi","level",level[1] ? {period:[level[1],null]} : undefined);
-  if (/\bcase ?shiller\b/.test(q) && !/^(?:rename|title|label|annotate|call)\b/.test(q))
-    return decline("Case-Shiller is unavailable. Try FHFA house prices.");
   if (/^(?:(?:whats|what is) (?:the )?)?(?:us )?(?:fed|feds|federal reserve|federal reserves|fomc|fomcs) (?:longer run )?inflation (?:target|goal|objective)$/.test(q))
     return plot("headline","year",{analysis:{kind:"reference",level:2,target:true}});
   if (/^(?:(?:us|cbo|real) )*potential (?:real )?(?:gdp|gross domestic product)(?: level)?$/.test(q))
-    return decline("Potential GDP is unavailable. Try the CBO output gap.");
+    return plot("potential_gdp");
   if (/^(?:(?:monthly|month over month|one month|1 month) change in (?:the )?(?:unemployment|jobless) rate|(?:unemployment|jobless) rate (?:monthly|month over month|one month|1 month) change)$/.test(q))
     return plan("points",{id:"unrate",window:1});
   if (/^(?:unemployment|jobless) rate (?:yoy|annual|12 month|year over year) change$/.test(q))
@@ -177,12 +176,8 @@ function chartIntent(text) {
     return plan("choice",{reason:"Which labor market measure?",ids:["unrate","jtsqur","jtsjor"]});
   if (/^atlanta fed wage (?:growth )?tracker$/.test(q)) return plot("wgt_data_overall_overall");
   if (/^monthly (?:headline |core )?cpi$/.test(q)) return plot(q.includes("core")?"core_cpi":"cpi","monthly");
-  if (/^(?:state (?:level )?unemployment rates?|unemployment(?: rates?)? by state)$/.test(q))
-    return decline("State unemployment data are unavailable.");
   if (/^(?:(?:auto|student) loans?|population growth|high yield (?:credit )?spreads?)(?: since \d{4})?$/.test(q))
     return decline("That measure is unavailable.");
-  const region=q.replace(/(?: since| from) \d{4}.*$/,"").match(/^(?:unemployment|jobless)(?: rate)? (?:in |for )?(.+)$|^(.+?) (?:unemployment|jobless)(?: rate)?$/);
-  if (region && states.has(region[1] || region[2])) return decline("State unemployment data are unavailable.");
   if (/^who (?:is|was)(?: the)? (?:current )?(?:fed|federal reserve) chair(?:man|person)?$/.test(q))
     return decline("I can chart economic data, but I can't identify officeholders.");
   if (/^(?:total )?non ?farm payroll employment(?: level)?$/.test(q)) return plot("payems","level");
