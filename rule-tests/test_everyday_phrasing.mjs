@@ -88,4 +88,9 @@ assert.deepEqual(parse("CA, NY, and TX unemployment rates").ids,["laus_ca","laus
 assert.equal(parse("TOTALSA").id,"vehicle_sales");
 assert.equal(parse("TOTALSL").series,"[totalsl]");
 assert.equal(parse("POPTHM").id,"total_population");
+for (const q of ["plot ALUR between 2001 and 2002","ALUR 2001 through 2002 please",
+    "chart ALUR for 2001 to 2002","ALUR 2001-2002","ALUR from 2001 until 2002"]) {
+  assert.equal(parse(q).id,"laus_al",q);
+  assert.deepEqual(parse(q).period,["2001","2002"],q);
+}
 console.log("Everyday phrasing checks passed.");
