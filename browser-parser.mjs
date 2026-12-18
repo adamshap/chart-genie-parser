@@ -1,3 +1,4 @@
+import {pathComparison} from "./path-comparison.mjs";
 import grammar from "./chart-commands.cjs";
 import finance from "./financial-interpret.cjs";
 import exclusions from "./inflation-exclusions.cjs";
@@ -394,6 +395,7 @@ function axisRequest(text,options,resolveAll=false) {
 }
 
 export default {
+  pathComparison,
   discover,
   axisRequest,
   correctRelationSpelling,
@@ -402,6 +404,7 @@ export default {
   rewrite(text) { return typeof text==="string" ? everydayPhrasing(text) : text; },
   demographicKey:grammar.demographicKey,
   split(text) {
+    if (pathComparison(text)) return [text];
     // Commas can separate states or belong to Washington, D.C.
     if (/,/.test(text) && /\b(?:unemployment|jobless)\b/i.test(text)) {
       const plan=chartIntent(text);
@@ -424,6 +427,8 @@ export default {
   },
   parse(text) {
     try {
+      const comparison=pathComparison(text);
+      if (comparison) return comparison;
       const intent=chartIntent(text);
       if (intent) return intent;
       text=everydayPhrasing(text);

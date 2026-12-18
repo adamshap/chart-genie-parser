@@ -34,6 +34,7 @@ jobs:
           CHART_GENIE_DASHBOARD: ${{ github.workspace }}/data-dashboard
         run: |
           node --test worker.test.mjs
+          node --test rule-tests/test_path_comparisons.mjs
           node rule-tests/test_axis_requests.cjs
           node rule-tests/test_interaction_followups.mjs
           node rule-tests/test_interactions_round2.mjs
