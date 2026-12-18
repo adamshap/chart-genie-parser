@@ -122,7 +122,7 @@ function chartIntent(text) {
   const q=text.trim().toLowerCase().replace(/[’']/g,"").replace(/[‐‑–—-]/g," ")
     .replace(/[.!?]+$/,"").replace(/\s+/g," ").replace(/^(?:please |(?:can|could|would) (?:you|u) )+/,"")
     .replace(/^(?:show|plot|graph|chart|display)(?: me)? /,"").replace(/^the /,"").replace(/ please$/,"");
-  const coverage=coverageIntent(q);if(coverage)return coverage;
+  const coverage=coverageIntent(q,text);if(coverage)return coverage;
   const plan=(operation,options={})=>({action:"guidedChart",operation,...options});
   const decline=reason=>plan("decline",{reason});
   const plot=(id,rate,options)=>plan("plot",{id,rate,...options});
@@ -402,6 +402,11 @@ export default {
   rewrite(text) { return typeof text==="string" ? everydayPhrasing(text) : text; },
   demographicKey:grammar.demographicKey,
   split(text) {
+    // Commas can separate states or belong to Washington, D.C.
+    if (/,/.test(text) && /\b(?:unemployment|jobless)\b/i.test(text)) {
+      const plan=chartIntent(text);
+      if (plan?.id?.startsWith("laus_") || plan?.ids?.every(id=>id.startsWith("laus_"))) return [text];
+    }
     // Keep named index requests atomic so an unresolved first step cannot rebase a stale chart.
     if (/\b(?:payrolls?|level|gdp)\b/i.test(text) && indexedSuffix.test(text) && chartIntent(text)?.operation==="index") return [text];
     // "headline vs core PCE indexed to 2020" -> plot, then index the plotted series.

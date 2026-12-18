@@ -79,4 +79,13 @@ assert.equal(parse("coffee prices").series,"[commodity_coffee]");
 assert.equal(parse("average price of coffee").id,"apu0000717311");
 assert.deepEqual(parse("make a chart showing retail sales and industrial production").ids,
   ["real_retail","industrial_production"]);
+for (const q of ["Washington, D.C. unemployment rate","CA, NY, and TX unemployment rates"])
+  assert.deepEqual(parser.split(q),[q]);
+assert.equal(parse("unemployment in").operation,"states");
+assert.equal(parse("unemployment in IN").id,"laus_in");
+assert.equal(parse("Washington, D.C. unemployment rate").id,"laus_dc");
+assert.deepEqual(parse("CA, NY, and TX unemployment rates").ids,["laus_ca","laus_ny","laus_tx"]);
+assert.equal(parse("TOTALSA").id,"vehicle_sales");
+assert.equal(parse("TOTALSL").series,"[totalsl]");
+assert.equal(parse("POPTHM").id,"total_population");
 console.log("Everyday phrasing checks passed.");
