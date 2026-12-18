@@ -68,7 +68,7 @@ const context = vm.createContext({ assert, first, second, target, chartGenie:fal
 new vm.Script(browserCommands + "\n" + source.slice(baseStart, baseEnd) + source.slice(start, end) + String.raw`
 let treasuryCurveQuery, recessionQuery, selected, period, chartEditDepth = 0;
 let lastChartPlot, active;
-let scatterView, correctableEdit;
+let scatterView, correctableEdit, calculatorView;
 const chartAnalysis = [];
 function isTargetCorrection() { return false; }
 const counts = {};
