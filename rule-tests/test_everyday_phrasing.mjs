@@ -56,4 +56,23 @@ for (const [text, expected] of [["yoy change", "12 month change"], ["change from
   ["cpi less shelter", "cpi less shelter"], ["pce less food and energy", "pce less food and energy"],
   ["label it \"since covid\"", "label it \"since covid\""], ["show core pce", "show core pce"]])
   assert.equal(rewrite(text), expected, text);
+// Submission uses split(), while direct edits pass through resolveWording.
+for (const [text,operation] of [
+  ["payrolls indexed to February 2020","index"],["real GDP indexed to 2019=100","index"],
+  ["what was core PCE in December 2023","reading"],["What's the latest value?","latest"],
+  ["is the labor market cooling","choice"],["prime-age participation women","choice"],
+  ["unemployment rate monthly change","points"],["add the 10 year","addTen"],
+  ["real terms","real"],["show the spread instead","gap"],["as a rate","rates"],
+  ["unemployment in Texas","decline"],["Ohio unemployment rate","decline"],
+  ["GDP in China","decline"],["who is the Fed chair?","decline"],
+  ["case-shiller home price index","decline"],["potential GDP","decline"]
+]) {
+  assert.deepEqual(parser.split(text),[text],text);
+  assert.equal(parser.resolveWording(text).operation,operation,text);
+  assert.equal(parse(text).operation,operation,text);
+}
+for (const text of ["GDP relative to potential GDP","10-year breakeven inflation",
+  "federal funds target midpoint","New York Fed inflation expectations","Texas oil prices",
+  'title it "potential GDP"',"Atlanta Fed wage tracker for job switchers"])
+  assert.notEqual(parse(text)?.action,"guidedChart",text);
 console.log("Everyday phrasing checks passed.");
