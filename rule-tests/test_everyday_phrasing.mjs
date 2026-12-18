@@ -75,4 +75,8 @@ for (const text of ["GDP relative to potential GDP","10-year breakeven inflation
   "federal funds target midpoint","New York Fed inflation expectations","Texas oil prices",
   'title it "potential GDP"',"Atlanta Fed wage tracker for job switchers"])
   assert.notEqual(parse(text)?.action,"guidedChart",text);
+assert.equal(parse("coffee prices").series,"[commodity_coffee]");
+assert.equal(parse("average price of coffee").id,"apu0000717311");
+assert.deepEqual(parse("make a chart showing retail sales and industrial production").ids,
+  ["real_retail","industrial_production"]);
 console.log("Everyday phrasing checks passed.");
