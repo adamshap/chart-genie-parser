@@ -41,6 +41,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Verify and recover generated series names
+        if: github.event_name != 'pull_request'
+        run: node repair-generated.mjs
       - name: Run deterministic stress cases and group the results
         if: ${{ !inputs.indicators_only || matrix.suite == 'indicators' }}
         env:
@@ -64,6 +67,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Verify and recover generated series names
+        if: github.event_name != 'pull_request'
+        run: node repair-generated.mjs
       - uses: actions/checkout@v7
         with:
           persist-credentials: false

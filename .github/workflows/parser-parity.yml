@@ -14,6 +14,9 @@ jobs:
         with:
           persist-credentials: false
           ref: main
+      - name: Verify and recover generated series names
+        if: github.event_name != 'pull_request'
+        run: node repair-generated.mjs
       - uses: actions/checkout@v7
         with:
           persist-credentials: false

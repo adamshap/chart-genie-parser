@@ -1,0 +1,48 @@
+name: Recover Chart Genie checks
+on:
+  workflow_run:
+    workflows: [Chart Genie rules, Chart Genie background stress tests, Chart Genie parser parity, Chart Genie economist conversations]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: write
+  contents: read
+  issues: write
+jobs:
+  recover:
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.repository.private == false &&
+      contains(fromJSON('["push","schedule","workflow_dispatch","workflow_run"]'), github.event.workflow_run.event) &&
+      github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      # No checkout or downloads. Treat failed runs and their artifacts as untrusted.
+      - name: Retry a failed check once and preserve reproducible failures
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(jq -er '.workflow_run.id' "$GITHUB_EVENT_PATH")
+          workflow=$(jq -er '.workflow_run.workflow_id' "$GITHUB_EVENT_PATH")
+          attempt=$(jq -er '.workflow_run.run_attempt' "$GITHUB_EVENT_PATH")
+          repo="$GITHUB_REPOSITORY"
+          endpoint="repos/$repo/actions/runs/$run"
+          # A delayed webhook must never start a second recovery.
+          current=$(gh api "$endpoint" --jq '[.run_attempt,.conclusion] | @tsv')
+          [[ "$current" == "$attempt"$'\t'failure ]] || exit 0
+          url="$GITHUB_SERVER_URL/$repo/actions/runs/$run"
+          echo "Failed check [run $run]($url), attempt $attempt." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$attempt" == 1 ]]; then
+            if gh api -X POST "$endpoint/rerun-failed-jobs"; then exit 0; fi
+          fi
+          # No logs, request content or build inputs in public reports.
+          title="Chart Genie check needs review (workflow $workflow)"
+          existing=$(gh issue list --repo "$repo" --state open --author 'github-actions[bot]' \
+            --json title --jq '.[].title')
+          if ! grep -Fxq "$title" <<< "$existing"; then
+            gh issue create --repo "$repo" --title "$title" \
+              --body "Automatic retry did not resolve the failure. Inspect [the original checks]($url)."
+          fi
