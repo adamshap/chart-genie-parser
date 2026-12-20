@@ -3,6 +3,21 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("Inflation shares respect threshold, basket and weighting",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [request,id] of [
+    ["Share of inflation component above target","above_pce_equal_2"],
+    ["What percent of CPI categories are above the 2% target?","above_cpi_equal_2"],
+    ["Share of core PCE above 3%","above_core_pce_equal_3"],
+    ["CPI spending share over four percent","above_cpi_weighted_4"],
+    ["Weighted share of inflation components above 6%","above_pce_weighted_6"]
+  ]) assert.equal(parser.parse(request)?.series,"["+id+"]");
+  for (const request of ["share of CPI categories above -2%","share of CPI components below 2%",
+      "share of PCE components above 2.5%","share of CPI and PCE categories above target",
+      "share of CPI components above 2% since 2020","share of CPI components at least 3%"])
+    assert.ok(!parser.parse(request)?.series?.startsWith("[above_"));
+});
+
 const remote = process.env.CHART_GENIE_URL;
 const allowed = "https://adamshap.github.io";
 async function call(path, options = {}) {
