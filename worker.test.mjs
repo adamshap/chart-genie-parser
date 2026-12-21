@@ -3,16 +3,43 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("10,000 distinct above-target inflation questions select the correct basket and weights",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  const seen=new Set();
+  const stems=["What share of","What fraction of","What percentage of","What portion of","What proportion of",
+    "Show the percent of","Plot the share of","Graph the fraction of","What % of","Chart the percentage of"];
+  const comparisons=["above","running higher than","with inflation exceeding","with price gains over","rising faster than"];
+  const targets=["target","the Fed's goal","the inflation target","the Fed's 2% target","the Federal Reserve's 2 percent goal"];
+  for (const family of ["CPI","PCE","core CPI","core PCE"])
+    for (const basis of ["equal","weighted"])
+      for (const noun of ["components","categories","items","subcategories","price categories"])
+        for (const stem of stems)
+          for (const comparison of comparisons)
+            for (const target of targets) {
+              const weight=basis==="weighted"?" by spending weight":"";
+              const verb=stem.startsWith("What") && !comparison.startsWith("with")?" are":"";
+              const q=stem+" "+family+" "+noun+verb+" "+comparison+" "+target+weight;
+              const id=family.toLowerCase().replace(" ","_");
+              const answer=parser.parse(q);
+              assert.equal(answer?.series,"[above_"+id+"_"+basis+"_2]",q);
+              assert.equal(answer.rate,"reported",q);
+              seen.add(q.toLowerCase());
+            }
+  assert.equal(seen.size,10000);
+});
+
 test("Inflation shares respect threshold, basket and weighting",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for (const [request,id] of [
     ["Share of inflation component above target","above_pce_equal_2"],
+    ["What portion of the PCE basket is running hotter than the Fed's goal?","above_pce_weighted_2"],
+    ["Share of inflation components above target by spending weight","above_pce_weighted_2"],
     ["What percent of CPI categories are above the 2% target?","above_cpi_equal_2"],
     ["Share of core PCE above 3%","above_core_pce_equal_3"],
     ["CPI spending share over four percent","above_cpi_weighted_4"],
     ["Weighted share of inflation components above 6%","above_pce_weighted_6"]
   ]) assert.equal(parser.parse(request)?.series,"["+id+"]");
-  for (const request of ["share of CPI categories above -2%","share of CPI components below 2%",
+  for (const request of ["unweighted share of CPI items above target by spending weight","share of CPI categories above -2%","share of CPI components below 2%",
       "share of PCE components above 2.5%","share of CPI and PCE categories above target",
       "share of CPI components above 2% since 2020","share of CPI components at least 3%"])
     assert.ok(!parser.parse(request)?.series?.startsWith("[above_"));
