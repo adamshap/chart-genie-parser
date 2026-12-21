@@ -34,6 +34,39 @@ test("10,000 distinct above-target inflation questions select the correct basket
   assert.equal(seen.size,10000);
 });
 
+test("aggregate price index requests use published levels and respect explicit rates",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [text,id,rate="level",period] of [
+    ["CPI index","cpi"],["CPI-U price index","cpi"],["show the consumer price index","cpi"],
+    ["the price level of CPI","cpi"],["CPI in levels","cpi"],["CPI index not percent change","cpi"],
+    ["show the headline CPI price index since 2020","cpi","level",["2020",null]],
+    ["CPI index from 2019-01 to 2021-03","cpi","level",["2019-01","2021-03"]],
+    ["CIP indx","cpi"],["plot cpi indez","cpi"],["CPI prcie index","cpi"],
+    ["Core CPI index","cpi_detail_sa0l1e"],["plot core cpi indxe","cpi_detail_sa0l1e"],
+    ["Core consumer price index","cpi_detail_sa0l1e"],["Core CPI price level","cpi_detail_sa0l1e"],
+    ["CPI index excluding food and energy","cpi_detail_sa0l1e"],
+    ["PCE price index","pce_detail_price_1"],["core PCE index","pce_detail_price_374"],
+    ["CPI index year over year","cpi","year"],["Core CPI index MoM","core_cpi","monthly"],
+    ["PCE price index yoy","headline","year"]
+  ]) {
+    const expected={action:"guidedChart",operation:"plot",id,rate,...(period ? {period} : {})};
+    assert.deepEqual(parser.parse(text),expected,text);
+    assert.deepEqual(parser.resolveWording(text),expected,text);
+  }
+  for (const text of ["show price levels","show the price level","show prices instead","switch to price levels"]) {
+    assert.deepEqual(parser.parse(text),{action:"rateAll",rate:"level"},text);
+    assert.deepEqual(parser.split(text),["change to levels"],text);
+  }
+  for (const text of ["PPI index","core PPI price index","producer price index level","GDP price index level","import price index level"])
+    assert.equal(parser.parse(text)?.operation,"decline",text);
+  for (const text of ["CPI","core CPI","industrial production index","PMI index","GDP level","real GDP in levels",
+      "CPI index in Canada","CPI index for shelter","CPI index relative to 2019","consumer price index for food",
+      "CPI used vehicle price index","add gas prices instead",'title "CPI index"'])
+    assert.equal(parser.resolveWording(text),text,text);
+  assert.equal(parser.parse("PCE price index level indexed to 2019").operation,"index");
+  assert.equal(parser.parse("industrial production index").series,"[industrial_production]");
+});
+
 test("Inflation shares respect threshold, basket and weighting",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for (const [request,id] of [
