@@ -3,6 +3,12 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("unnamed event removal clears all markers while named removal stays specific",()=>{
+  for (const text of ["remove event","remove events","clear all events","Remove event."])
+    assert.deepEqual(grammar.parse(text),{action:"clearEvents"},text);
+  assert.deepEqual(grammar.parse("remove event Peak"),{action:"removeEvent",label:"Peak"});
+});
+
 test("10,000 distinct above-target inflation questions select the correct basket and weights",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   const seen=new Set();
