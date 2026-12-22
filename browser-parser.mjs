@@ -107,6 +107,7 @@ function normalizeRequestPhrasing(text) {
     .replace(/,? (?:please|pls|plz)(?=[.!?]*$)/i, "")
     .replace(/^((?:(?:please|pls|plz) )*)also (?:show|plot|graph) (.+)$/i,"$1add $2")
     .replace(/^keep (?=(?:just )?(?:the )?last \d+ (?:years?|months?|quarters?)[.!?]*$)/i, "show ")
+    .replace(/^(?:show(?: me)?|plot|display|graph|keep) (?:only|just) (?:the )?(?:last|past) (?=\d+ (?:years?|months?|quarters?|yrs?|qtrs?)(?: please)?[.!?]*$)/i,"show the last ")
     .replace(/^cum (?=(?:growth|change)\b)/i, "cumulative ")
     .replace(/^linear detrend (.+?)[?.!]*$/i, "detrend $1 using a linear trend")
     .replace(/^strip (?:the )?linear trend from (.+?)[?.!]*$/i, "detrend $1 using a linear trend")
