@@ -3,6 +3,23 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("state comparisons keep the labor measure separate from lexical series matches",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  const names={tx:"Texas",fl:"Florida",ny:"New York",dc:"District of Columbia",ca:"California",or:"Oregon",oh:"Ohio",nv:"Nevada"};
+  const compare=input=>parser.laborStateComparison(input,names);
+  assert.deepEqual(compare("compare Texas and Florida since 2019"),{action:"laborStates",codes:["tx","fl"],period:["2019",null]});
+  assert.deepEqual(compare("TX vs. FL"),{action:"laborStates",codes:["tx","fl"]});
+  assert.deepEqual(compare("compare Florida and Ohio instead"),{action:"laborStates",codes:["fl","oh"]});
+  assert.deepEqual(compare("Oregon and Nevada instead since 2020"),{action:"laborStates",codes:["or","nv"],period:["2020",null]});
+  assert.deepEqual(compare("Instead, show me NY vs TX from 2018 to 2021 please"),{action:"laborStates",codes:["ny","tx"],period:["2018","2021"]});
+  assert.deepEqual(compare("Please compare Texas and Florida since 2019 instead."),{action:"laborStates",codes:["tx","fl"],period:["2019",null]});
+  assert.ok(compare("compare Florida and Arizna instead").error);
+  assert.deepEqual(compare("California, New York and Oregon from 2018 to 2021"),{action:"laborStates",codes:["ca","ny","or"],period:["2018","2021"]});
+  assert.deepEqual(compare("Washington, DC vs Texas").codes,["dc","tx"]);
+  for (const phrase of ["compare Texas and Texas","Texas vs Arizna","TX, FL, NY, DC, CA, OR"]) assert.ok(compare(phrase).error,phrase);
+  for (const phrase of ["Texas unemployment vs WTI oil","compare CPI and PCE","compare by state","Texas","compare Texas vs WTI"]) assert.equal(compare(phrase),undefined,phrase);
+});
+
 test("unnamed event removal clears all markers while named removal stays specific",()=>{
   for (const text of ["remove event","remove events","clear all events","Remove event."])
     assert.deepEqual(grammar.parse(text),{action:"clearEvents"},text);
@@ -46,6 +63,9 @@ test("aggregate price index requests use published levels and respect explicit r
     ["Core consumer price index","cpi_detail_sa0l1e"],["Core CPI price level","cpi_detail_sa0l1e"],
     ["CPI index excluding food and energy","cpi_detail_sa0l1e"],
     ["PCE price index","pce_detail_price_1"],["core PCE index","pce_detail_price_374"],
+    ["let me see core consumer price index","cpi_detail_sa0l1e"],["plt core consumer price index!","cpi_detail_sa0l1e"],
+    ["now can you show PCE price index since 2010","pce_detail_price_1","level",["2010",null]],
+    ["show me core consumer price index pls","cpi_detail_sa0l1e"],["pls show me PCE price index","pce_detail_price_1"],
     ["CPI index year over year","cpi","year"],["Core CPI index MoM","core_cpi","monthly"],
     ["PCE price index yoy","headline","year"]
   ]) {
@@ -891,6 +911,10 @@ test("date follow-ups and trend start edits keep their chart context",async()=>{
     ["how about last quarter?","quarter"],["what about last month?","month"]])
     assert.deepEqual(await parse(text),{action:"followUpPeriod",relative},text);
   assert.deepEqual(await parse("same for 2024"),{action:"followUpPeriod",period:["2024","2024"]});
+  for (const text of ["show that since 2021","show me this since 2021","plot it since 2021","display this chart since 2021"])
+    assert.deepEqual(await parse(text),{action:"range",period:["2021",null]},text);
+  assert.deepEqual(await parse("show that for the last 5 years"),await parse("show the last 5 years"));
+  assert.deepEqual(await parse("show it since January 2020"),await parse("since January 2020"));
   for (const text of ["start the trend in 2015 instead","move the trend start date to Jan 2015",
     "set the start of the trend to January 2015"])
     assert.deepEqual(await parse(text),{action:"editTrendStart",start:"2015-01"},text);

@@ -111,7 +111,7 @@ jobs:
           pip install -r data-dashboard/automation/chart-genie-test-requirements.txt
           python -m playwright install --with-deps chromium
           mkdir _site
-          cp -r data-dashboard/{app.js,chart-genie.html,style.css,assets} _site/
+          cp -r data-dashboard/{app.js,chart-genie.html,index.html,labor.html,spending.html,style.css,assets} _site/
           node build-browser-parser.mjs --output _site/assets/chart-command-parser.mjs
           python stage-site.py _site
           python browser-cases.py ${{ matrix.partition }}

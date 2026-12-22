@@ -10,6 +10,9 @@ assert(Number.isSafeInteger(target) && target > 0);
 const dashboard = process.env.CHART_GENIE_DASHBOARD || path.resolve(__dirname, "../../data-dashboard");
 const source = fs.readFileSync(path.join(dashboard, "app.js"), "utf8");
 const browserCommands = fs.readFileSync(path.join(dashboard, "assets", "chart-commands.js"), "utf8");
+const historyStart = source.indexOf("function historyCommand(");
+const historyEnd = source.indexOf("function isTargetCorrection(",historyStart);
+assert(historyStart>=0 && historyEnd>historyStart);
 const start = source.indexOf("const primaryPlotCommands=");
 const end = source.indexOf("async function executeSubmittedChartCommand", start);
 const baseStart = source.indexOf("function commandBaseBounds(");
@@ -65,16 +68,17 @@ assert(first.length * second.length >= target);
 // This harness supplies prepared commands and tests the view transitions
 // independently of contextual series matching in the Chart Genie picker.
 const context = vm.createContext({ assert, first, second, target, chartGenie:false });
-new vm.Script(browserCommands + "\n" + source.slice(baseStart, baseEnd) + source.slice(start, end) + String.raw`
+new vm.Script(browserCommands + "\n" + source.slice(baseStart, baseEnd) + source.slice(historyStart, historyEnd) + source.slice(start, end) + String.raw`
 let treasuryCurveQuery, recessionQuery, selected, period, chartEditDepth = 0;
 let lastChartPlot, active;
-let scatterView, correctableEdit, calculatorView;
+let scatterView, correctableEdit, calculatorView, briefingView, historyRevision=0;
 const chartAnalysis = [];
 function isTargetCorrection() { return false; }
 const counts = {};
 function clearTreasuryCurve() { treasuryCurveQuery = null; }
 function clearRecessionComparison() { recessionQuery = null; }
 function rememberViewPreferences() {}
+function updateChartDownloadControls() {}
 function chartViewSnapshot() {
   return { treasuryCurveQuery, recessionQuery, selected, period, lastChartPlot };
 }
@@ -108,10 +112,19 @@ function executeSubmittedChartCommand(input, command) {
     await runChartCommand(active.input, active.command);
     const before = chartViewSnapshot();
     active = followup;
-    await runChartCommand(active.input, active.command);
-    const effect = followup.effect;
+    const result = await runChartCommand(active.input, active.command);
+    // A curve or recession comparison covers the ordinary time series.
+    // Editing that hidden series must explicitly decline and preserve both views.
+    const covered = initial.effect === "curve" || initial.effect === "recession";
+    const needsSeries = followup.command.action === "addChartSeries" || followup.effect === "range" || followup.effect === "statistic";
+    const effect = covered && needsSeries ? "guarded" : followup.effect;
     const label = initial.input + " → " + followup.input;
-    if (effect === "curve" || effect === "recession") {
+    if (effect === "guarded") {
+      assert.match(result.error, /needs a time series/, label);
+      assert.equal(result.keepChart,true,label);
+      assert.equal(result.noSuggestions,true,label);
+      assert.deepEqual(chartViewSnapshot(),before,label);
+    } else if (effect === "curve" || effect === "recession") {
       assert.equal(treasuryCurveQuery, effect === "curve" ? followup.command : null, label);
       assert.equal(recessionQuery, effect === "recession" ? followup.command : null, label);
     } else if (effect === "main" || effect === "range") {
