@@ -2,6 +2,11 @@
 
 const series=require("./briefing-series.json");
 const aliases=new Map(Object.entries(series).flatMap(([id,names])=>[...names,"["+id+"]"].map(name=>[name,id])));
+// Use the catalog's qualified ISMI names for pairs and multi-series lists.
+for (const {id,labels} of require("./catalog.json")) {
+  if (!/^ismi(?:_|$)/.test(id)) continue;
+  for (const name of [...labels,"["+id+"]"]) aliases.set(name.toLowerCase(),id);
+}
 const staffNames = require("./staff-shorthand.json");
 const laborInflation = require("./labor-inflation-shorthand.json");
 const {staffSpellings} = require("./staff-spellings.cjs");
@@ -47,6 +52,24 @@ function operands(text,remaining=5){
     if(tail)return [head,...tail];
   }
   return null;
+}
+// In "ISMI headline vs core CPI" the basket is shared. Keep independently
+// named measures such as "core CPI vs core CPI ISMI" separate.
+function sharedIsmi(list) {
+  const subject=list.replace(/\binflation shock momentum index\b/g,"ismi");
+  const prefix=/^ismi(?: for)? /, suffix=/ ismi$/;
+  if (!prefix.test(subject) && !suffix.test(subject)) return null;
+  const parts=subject.replace(prefix,"").replace(suffix,"").split(join);
+  if (parts.length<2 || parts.length>4) return null;
+  const short=parts.findIndex(part=>/^(?:headline|core)$/.test(part));
+  if (parts.length===2 && short!==-1) {
+    const basket=parts[1-short].match(/^(?:headline|core) (cpi|pce)$/);
+    if (!basket) return null;
+    parts[short]+=" "+basket[1];
+  } else if (!subject.startsWith("ismi for ") && !(prefix.test(subject) && parts.length>=3 && subject.includes(","))
+      && !parts.every(part=>/^(?:cpi|pce)$/.test(part))) return null;
+  const ids=parts.map(part=>aliases.get("ismi "+part));
+  return ids.every(Boolean) && new Set(ids).size===ids.length ? ids : null;
 }
 const addPatterns=[
  /^(?:add (?:a line for |the series for )?|overlay (?:the corresponding history of )?|include (?:the series for )?|pair it with |compare it with |could you also show |i also want the path of |bring in |put both on one chart by adding )(.+?)(?: as the second line| to the exhibit| for comparison| as the comparison| as well| too)?$/,
@@ -135,12 +158,18 @@ function parse(text){
   }
   const subjects=body.match(/^what do (.+) look like side by side$|^how different were (.+) over this period$|^did (.+) tell the same story$|^were (.+) moving together$/);
   if(subjects)list=subjects.slice(1).find(Boolean);
-  let ids=operands(list.replace(/,$/,""));
+  const ismi=/\b(?:ismi|inflation shock momentum index)\b/.test(list);
+  const addition=ismi && /^(?:add|include) /.test(list);
+  if (addition) list=list.replace(/^(?:add|include) /,"");
+  const since=ismi && !period && list.match(/ since (\d{4}(?:-\d\d)?)$/);
+  if (since) { period=[since[1],null]; list=list.slice(0,since.index); }
+  let ids=(ismi && sharedIsmi(list)) || operands(list.replace(/,$/,""));
   if(!ids)for(const phrase of comparisonPhrases){
     const m=phrase.exec(body);
     if(m && aliases.has(m[1]) && aliases.has(m[2])){ids=[aliases.get(m[1]),aliases.get(m[2])];break;}
   }
   if(!ids||ids.length<2||new Set(ids).size!==ids.length)return null;
+  if(addition)return {action:"select",series:ids.map(id=>"["+id+"]").join(" and "),broadTopics:ids,...(period?{period}:{})};
   if(ids.length===2 && !tagged)return {action:"compare",series:"["+ids[0]+"]",other:"["+ids[1]+"]",...(period?{period}:{})};
   return chart(ids,period);
 }

@@ -21,6 +21,10 @@ const index = new Map(searchable.map(item => [item.key, item.row]));
 for (const row of rows) index.set("[" + row.id + "]", row);
 export { rows, index };
 
+// Keep reverse ISMI aliases out of ordinary CPI and PCE suggestions.
+const ismiRows=rows.filter(row=>/^ismi(?:_|$)/.test(row.id));
+const ordinaryLabels=searchable.filter(({row,label})=>!ismiRows.includes(row) || label===row.labels[0]);
+
 function ratesFor(text) {
   const row = index.get(lower(grammar.seriesQuery(text).name));
   return row?.rates || [];
@@ -163,8 +167,12 @@ export function complete(text, context = {}) {
   const surveyMatches=start && /^(?:mic|umi|university of mich|u mich|u of m)/.test(start)
     ? Object.values(finance.michiganSurveyNames).flatMap(labels=>labels.find(label=>lower(label).startsWith(start)) || [])
     : [];
-  const labelsMatchingStart=surveyMatches.length ? surveyMatches : start
-    ? searchable.filter(({key})=>key.startsWith(start)).slice(0,8).map(({label})=>label) : [];
+  // Show each ISMI measure before its alternate phrasings fill the eight slots.
+  const ismiMatches=/\b(?:is|inflation (?:sh|mo))|^(?:cpi|pce) core/.test(start)
+    ? ismiRows.flatMap(row=>row.labels.find(label=>lower(label).startsWith(start)) || [])
+    : [];
+  const labelsMatchingStart=ismiMatches.length ? ismiMatches : surveyMatches.length ? surveyMatches : start
+    ? ordinaryLabels.filter(({key})=>key.startsWith(start)).slice(0,8).map(({label})=>label) : [];
   const matches = labelsMatchingStart.slice(0, 8)
     .map(label => (lead || (operand !== typed ? typed.slice(0, typed.indexOf(operand)) : "")) + label);
   const event = grammar.parse(typed);

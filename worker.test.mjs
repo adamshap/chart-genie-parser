@@ -114,6 +114,53 @@ const post = (path, value, origin = allowed) => call(path, {
   method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(value),
 });
 
+test("ISMI qualifies the requested basket without changing ordinary inflation requests", async () => {
+  const long="inflation shock momentum index";
+  for (const [id,basket,ordinary] of [
+    ["ismi","headline PCE","headline"], ["ismi_core_pce","core PCE","core"],
+    ["ismi_cpi","headline CPI","cpi"], ["ismi_core_cpi","core CPI","core_cpi"],
+  ]) {
+    const subjects=basket.startsWith("headline") ? [basket,basket.slice(-3)] : [basket];
+    for (const subject of subjects) for (const name of ["ISMI",long]) {
+      for (const text of [name+" "+subject, "show "+subject+" "+name, name+" for "+subject, "add "+subject+" "+name]) {
+        const {commands}=await (await post("/v1/interpret",{text})).json();
+        const add=text.startsWith("add ");
+        assert.deepEqual(commands.map(item=>item.command),[{action:add?"select":"range",series:"["+id+"]"}],text);
+        assert.equal(commands[0].intent,add?"add":"replace",text);
+      }
+    }
+    const {commands}=await (await post("/v1/interpret",{text:"show "+basket})).json();
+    assert.deepEqual(commands[0].command,{action:"range",series:"["+ordinary+"]"});
+  }
+  const {choices}=await (await post("/v1/complete",{text:"show ISMI"})).json();
+  assert.deepEqual(choices.slice(0,4),["Headline PCE","Core PCE","Headline CPI","Core CPI"].map(basket=>"show ISMI \u00b7 "+basket));
+});
+
+test("ISMI comparisons and lists preserve order and distinguish ordinary rates", async () => {
+  for (const [text,expected] of [
+    ["show ISMI",{action:"range",series:"[ismi]"}],
+    ["add ISMI core CPI",{action:"select",series:"[ismi_core_cpi]"}],
+    ["compare ISMI core PCE and ISMI core CPI",{action:"compare",series:"[ismi_core_pce]",other:"[ismi_core_cpi]"}],
+    ["CPI ISMI vs ISMI core PCE",{action:"compare",series:"[ismi_cpi]",other:"[ismi_core_pce]"}],
+    ["ISMI headline vs core CPI",{action:"compare",series:"[ismi_cpi]",other:"[ismi_core_cpi]"}],
+    ["core vs headline PCE ISMI",{action:"compare",series:"[ismi_core_pce]",other:"[ismi]"}],
+    ["ISMI core PCE, CPI, and core CPI",{action:"briefingChart",broadTopics:["ismi_core_pce","ismi_cpi","ismi_core_cpi"],type:"line"}],
+    ["add ISMI core PCE, CPI, and core CPI",
+      {action:"select",series:"[ismi_core_pce] and [ismi_cpi] and [ismi_core_cpi]",broadTopics:["ismi_core_pce","ismi_cpi","ismi_core_cpi"]}],
+    ["ISMI for CPI and PCE",{action:"compare",series:"[ismi_cpi]",other:"[ismi]"}],
+    ["core PCE vs core PCE ISMI",{action:"compare",series:"[core]",other:"[ismi_core_pce]"}],
+    ["ISMI core CPI vs core CPI",{action:"compare",series:"[ismi_core_cpi]",other:"[core_cpi]"}],
+    ["headline vs core PCE",{action:"compare",series:"[headline]",other:"[core]",rate:"year"}],
+    ["show ISMI, core PCE ISMI, ISMI CPI, and ISMI core CPI since 2010",
+      {action:"briefingChart",broadTopics:["ismi","ismi_core_pce","ismi_cpi","ismi_core_cpi"],type:"line",period:["2010",null]}],
+    ["add ISMI core PCE, ISMI CPI, and ISMI core CPI",
+      {action:"select",series:"[ismi_core_pce] and [ismi_cpi] and [ismi_core_cpi]",broadTopics:["ismi_core_pce","ismi_cpi","ismi_core_cpi"]}],
+  ]) {
+    const {commands}=await (await post("/v1/interpret",{text})).json();
+    assert.deepEqual(commands.map(item=>item.command),[expected],text);
+  }
+});
+
 test("CPS flow shorthand preserves source, destination and chart intent", async () => {
   for (const [text,expected,intent] of [
     ["show me N to E",{action:"range",series:"[lns17200000]"},"replace"],
