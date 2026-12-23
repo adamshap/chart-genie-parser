@@ -110,6 +110,8 @@ test("Inflation shares respect threshold, basket and weighting",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for (const [request,id] of [
     ["Share of inflation component above target","above_pce_equal_2"],
+    ["Share of core CPI components above 1%","above_core_cpi_equal_1"],
+    ["PCE spending share over five percent","above_pce_weighted_5"],
     ["What portion of the PCE basket is running hotter than the Fed's goal?","above_pce_weighted_2"],
     ["Share of inflation components above target by spending weight","above_pce_weighted_2"],
     ["What percent of CPI categories are above the 2% target?","above_cpi_equal_2"],
@@ -131,6 +133,30 @@ async function call(path, options = {}) {
 }
 const post = (path, value, origin = allowed) => call(path, {
   method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(value),
+});
+
+test("Inflation breadth growth groups and explicit thresholds keep their basket and dates", async () => {
+  const {default:parser}=await import("./browser-parser.mjs");
+  const preset={action:"preset",key:"inflation-bands",basket:"pce"};
+  for (const [input,expected] of [
+    ["Inflation by growth group",preset],
+    ["categories of the inflation since November 2025 to December 2026",{...preset,period:["november 2025","december 2026"]}],
+    ["show core PCE inflation rising above 1, 2, 3, 4, 5, and 6 percent",
+      {...preset,basket:"core_pce",cuts:[1,2,3,4,5,6],weight:"equal"}],
+    ["share of CPI items above 1%, 2% and 5% since 2019",{...preset,basket:"cpi",cuts:[1,2,5],weight:"equal",period:["2019",null]}],
+    ["core CPI spending share above 1% and 5%",{...preset,basket:"core_cpi",cuts:[1,5],weight:"weighted"}],
+    ["show core CPI inflation by growth groups",{...preset,basket:"core_cpi"}],
+    ["PCE inflation grouped by growth rate",preset],
+    ["inflation breadth for the past 5 years",{...preset,months:60}],
+  ]) {
+    assert.deepEqual(parser.split(input).map(q=>parser.parse(q)),[expected],input);
+  }
+  for (const q of ["inflation by category","core PCE inflation by category","wage growth by age group",
+    "CPI and PCE inflation by growth group","core and headline inflation breadth","monthly CPI inflation by growth group",
+    "inflation by growth group since March nonsense","inflation by growth group plus oil",
+    "CPI inflation above 3%","core PCE inflation rising above 1, 2 and 8 percent",
+    "share of PCE items above 1.5% and 5%","share of CPI items above -1% and 2%"])
+    assert.notEqual(parser.parse(q)?.key,"inflation-bands",q);
 });
 
 test("ISMI qualifies the requested basket without changing ordinary inflation requests", async () => {
