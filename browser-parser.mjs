@@ -1,6 +1,7 @@
 import {pathComparison} from "./path-comparison.mjs";
 import grammar from "./chart-commands.cjs";
 import finance from "./financial-interpret.cjs";
+import briefing from "./briefing-requests.cjs";
 import exclusions from "./inflation-exclusions.cjs";
 import keyboard from "./keyboard-neighbors.cjs";
 const {nearbyKeys} = keyboard;
@@ -187,7 +188,8 @@ function chartIntent(text) {
     return plan("points",{id:"unrate",window:1});
   if (/^(?:unemployment|jobless) rate (?:yoy|annual|12 month|year over year) change$/.test(q))
     return plan("points",{id:"unrate",window:12});
-  const ten=q.match(/^(?:(add|include|overlay) (?:the )?)?10 ?(?:yr|year)s?$/);
+  // "10 year" is a maturity. Leave plural durations to the chart window parser.
+  const ten=q.match(/^(?:(add|include|overlay) (?:the )?)?10 ?(?:yr|year)$/);
   if (ten) return ten[1] ? plan("addTen") : plot("treasury_10y");
   if (/^(?:gap|spread)(?: instead)?$/.test(q) && /\b(?:show|plot|instead|their|the)\b/i.test(text)) return plan("gap");
   if (/^(?:(?:uk|u\.?k\.?|united kingdom|british|euro ?(?:zone|area)|european|eu|china|chinese|canada|canadian|japan|japanese|german|germany|france|french) (?:real |core |headline )?(?:inflation|consumer prices|cpi|gdp|unemployment)(?: rate| growth)?|(?:inflation|gdp|cpi|unemployment)(?: rate| growth)? (?:in|for) (?:the )?(?:uk|united kingdom|euro ?(?:zone|area)|china|canada|japan|germany|france))(?: since \d{4})?$/.test(q))
@@ -267,6 +269,8 @@ function everydayPhrasing(text) {
     return "show payroll growth over the last 2 years";
   // "black vs white unemployment" -> two named rates.
   const groups = body.match(/^(?:(?:show|plot|compare) )?(black|white|hispanic|latino|asian)(?: workers?)? (?:vs\.?|versus|and|compared (?:to|with)) (black|white|hispanic|latino|asian)(?: workers?)? (?:unemployment|jobless)(?: rates?)?(.*)$/i);
+  // Preserve the shared measure and date window when the grammar can resolve them.
+  if (groups && groups[3] && grammar.parse(body)?.action === "demographics") return body;
   if (groups) return groups[1] + " unemployment rate vs " + groups[2] + " unemployment rate" + groups[3];
   // Spreads between bare maturities: "spread between 10 year and 3 month", "10y minus fed funds".
   const spread = !/\b(?:vs\.?|versus|against|compared|relative|with)\b|,/i.test(body) && body.match(/^(?:(?:show|plot|chart|graph) )?(?:the )?(?:(?:spread|gap|difference) between (?:the )?([^ ]+(?: [^ ]+){0,3}?) and (?:the )?([^ ]+(?: [^ ]+){0,3}?)|([^ ]+(?: [^ ]+){0,3}?) (?:minus|less) (?:the )?([^ ]+(?: [^ ]+){0,3}?))( (?:since|from|over|in|during|for) .+)?$/i);
@@ -416,7 +420,16 @@ function customGrowthRequest(text) {
 }
 import measureChoice from "./measure-choice.cjs";
 import axisRequests from "./axis-requests.cjs";
-import {discover} from "./catalog-discovery.mjs";
+import {discover as catalogMenu} from "./catalog-discovery.mjs";
+
+// The dashboard also asks for a menu before parsing the command. A whole
+// indicator request draws its chart, while explicit catalog questions still browse.
+function discover(text) {
+  const menu=catalogMenu(text);
+  if (menu?.action==="catalogSeriesChoice" && briefing.parse(normalizeRequestPhrasing(text))?.action==="briefingChart")
+    return null;
+  return menu;
+}
 // Use the published aggregate price index. Leave subcategories, comparisons,
 // exclusions and non-price measures to the regular parser.
 function healthCarePriceRequest(text) {
@@ -584,6 +597,11 @@ export default {
         if (benchmark?.kind==="relative" && benchmark.series && /,|\s(?:and|plus|&|\+|vs\.?|versus)\s/i.test(benchmark.series)) return benchmark;
       }
       const namedFinance=finance.financialNameRequest(phrased);
+      // The broad topic "financial conditions" is also an alias for NFCI.
+      if (namedFinance?.action==="range" && namedFinance.series==="[nfci]") {
+        const indicators=briefing.parse(phrased);
+        if (indicators?.action==="briefingChart") return indicators;
+      }
       if(namedFinance)return namedFinance;
       const pair = phrased.match(/^put (.+?) and (.+?) on (?:the same|one|a single) (?:chart|graph|plot|axis)\b(.*)$/i);
       if (pair) return finance.interpret("show "+pair[1]+" vs "+pair[2]+pair[3]);

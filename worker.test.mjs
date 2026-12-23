@@ -3,6 +3,25 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("unemployment comparisons keep the measure, group order and dates",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [text,group,count,period] of [
+    ["show Latino workers versus Black workers unemployment level since 2002!","black",true,["2002",null]],
+    ["plot Latino workers and Asian unemployment level","asian",true,undefined],
+    ["could you show Latino workers and Asian jobless rate since 1998!","asian",false,["1998",null]],
+    ["show Latino workers versus White workers jobless rate from 2010-10 to 2026-11!","white",false,["2010-10","2026-11"]]
+  ]) {
+    const parts=parser.split(text);
+    assert.equal(parts.length,1,text);
+    const parsed=parser.parse(parts[0]);
+    assert.equal(parsed.action,"demographics",text);
+    assert.deepEqual(parsed.groups,["hispanic",group],text);
+    assert.equal(parsed.measure,"unemployment",text);
+    assert.equal(Boolean(parsed.countOnly),count,text);
+    assert.deepEqual(parsed.period,period,text);
+  }
+});
+
 test("state comparisons keep the labor measure separate from lexical series matches",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   const names={tx:"Texas",fl:"Florida",ny:"New York",dc:"District of Columbia",ca:"California",or:"Oregon",oh:"Ohio",nv:"Nevada"};
@@ -1167,6 +1186,55 @@ test("staff typos retain labor measures, survey horizons and price concepts", as
   }
   const {commands} = await (await post("/v1/interpret", {text:"JOLTS layoffs measure"})).json();
   assert.deepEqual(commands[0].command.candidates, ["jtsldl", "jtsldr"]);
+});
+
+test("indicator charts take precedence over a single alias or an implicit menu",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [requests,ids] of [
+    [["financial conditions","show me financial conditions","shwo finanical conditions please"],
+      ["nfci","excess_bond_premium","treasury_10y_2y"]],
+    [["economic growth indicators","economic growth indicators pls","economic growth indicators?"],
+      ["real_gdp","industrial_production","payems_change"]]
+  ]) for (const text of requests) {
+    assert.equal(parser.discover(text),null,text);
+    const {commands}=await (await post("/v1/interpret",{text})).json();
+    assert.equal(commands.length,1,text);
+    assert.equal(commands[0].intent,"replace",text);
+    assert.deepEqual(commands[0].command,{action:"briefingChart",broadTopics:ids,type:"line"},text);
+  }
+});
+
+test("named indexes, additions and catalog questions stay specific",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [text,id] of [
+    ["National Financial Conditions Index (NFCI)","nfci"],["Chicago Fed financial conditions","nfci"],
+    ["Adjusted National Financial Conditions Index (ANFCI)","anfci"],
+    ["Financial Conditions Impulse on Growth (FCI-G)","fci_growth"],["economic growth","real_gdp"]
+  ]) assert.deepEqual(parser.parse(text),{action:"range",series:"["+id+"]"},text);
+  assert.deepEqual(parser.parse("overlay financial conditions"),{action:"select",series:"[nfci]"});
+  for (const [text,id] of [["which economic growth indicators are available?","real_gdp"],
+    ["list financial conditions measures","nfci"]]) {
+    const menu=parser.parse(text);
+    assert.equal(menu.action,"catalogSeriesChoice",text);
+    assert.ok(menu.discovery && menu.candidates.includes(id),text);
+  }
+});
+
+test("plural ten-year windows edit the chart while singular maturities select Treasuries",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const text of ["10 yrs","could you 10 yrs?","show 10 years please","show me 10 years","10yrs"]) {
+    assert.equal(typeof parser.resolveWording(text),"string",text);
+    const {commands}=await (await post("/v1/interpret",{text})).json();
+    assert.equal(commands.length,1,text);
+    assert.equal(commands[0].intent,"edit",text);
+    assert.deepEqual(commands[0].command,{action:"range",years:"10"},text);
+  }
+  for (const text of ["10 year","10yr","show the 10-year","10 yr"]) {
+    const command=parser.parse(text);
+    assert.equal(command.operation,"plot",text);
+    assert.equal(command.id,"treasury_10y",text);
+  }
+  assert.equal(parser.parse("add the 10 year").operation,"addTen");
 });
 
 test("broad indicator requests plot multiple catalog measures", async()=>{
