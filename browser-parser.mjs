@@ -660,11 +660,13 @@ export default {
         return {action:"range",series:"[treasury_6m]"};
       // Split the chart dates from the measurement window before either can
       // become part of the series name, including edits with no named series.
-      if (/(?:\d|[ -])q(?:uarter|tr)?s?\b/i.test(phrased) && /\b(?:in|from|since|through|between|during|for|last|past|until|to|over)\b/i.test(phrased)) {
+      if (/(?:\d|[ -])(?:q(?:uarter|tr)?|m(?:onth|o|th)?|y(?:ear|r)?)s?\b/i.test(phrased) && /\b(?:in|from|since|through|between|during|for|last|past|until|to|over)\b/i.test(phrased)) {
         const range=grammar.parse(phrased) || grammar.parse("show "+phrased);
         if (range?.action==="range" && range.series && (range.period || range.months)) {
           const request=customGrowthRequest(range.series);
-          if (request?.frequency==="quarter")
+          // Keep recognized dashboard rates (e.g. 3m annualized) editable
+          // as native series. Custom windows need their own computed history.
+          if (request && (request.frequency==="quarter" || !grammar.seriesQuery(range.series).rate))
             return {...request,...(range.period ? {period:range.period} : {months:range.months})};
         }
       }

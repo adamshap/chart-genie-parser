@@ -25,6 +25,13 @@ test("dated quarter windows keep their subject, cadence and chart bounds",async(
   }
   assert.equal(parser.parse("2 quarter annualized in 2023").mode,"edit");
   assert.equal(parser.parse("CPI 3-month annualized in 2023").action,"range");
+  for (const [subject,n] of [["CPI at 6m annualized growth",6],["CPI 3-month annualized growth",3],
+    ["CPI 6-month annualized growth",6],["CPI 5 month annualized growth",5]]) {
+    assert.deepEqual(parser.parse(subject+" in 2021"),{action:"periodGrowth",mode:"new",series:"CPI",
+      frequency:"month",window:n,annualize:true,period:["2021","2021"]},subject);
+  }
+  assert.deepEqual(parser.parse("CPI 2-year percent change in 2023"),{action:"periodGrowth",mode:"new",
+    series:"CPI",frequency:"year",window:2,annualize:false,period:["2023","2023"]});
 });
 
 test("spelled-out quarterly windows match numeric growth requests",async()=>{
