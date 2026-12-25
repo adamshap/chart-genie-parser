@@ -3053,7 +3053,8 @@ const ChartCommands = (() => {
   function curveDate(text) {
     const value=text.trim().replace(/^(?:(?:as of|on|in|for|at|from|the end of|end of) )+/i,"").replace(/\s+please$/i,"");
     if (/^(?:now|current|latest|today|today's|most recent|last close)$/i.test(value)) return "latest";
-    if (/^(?:previous trading day|prior trading day|previous close|yesterday)$/i.test(value)) return "previous";
+    if (/^yesterday$/i.test(value)) return "yesterday";
+    if (/^(?:the )?(?:previous trading day|prior trading day|previous close)$/i.test(value)) return "previous";
     if (/^(?:(?:a|one|1) year ago|same (?:time|date) last year|this time last year)$/i.test(value)) return "year-ago";
     if (/^before (?:covid|the pandemic)$/i.test(value)) return "2020-02";
     if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return eventPeriod(value) ? value : undefined;
@@ -3073,7 +3074,7 @@ const ChartCommands = (() => {
     if (!/\b(?:curve|curves|maturity|term structure)\b/i.test(text)) return null;
     const body=text.replace(/^(?:(?:what does|what did|how does|how did) (?:the )?)(.+?) look(?: like)?(?: (.+))?$/i,
       (_,name,tail)=>"show "+name+(tail ? " "+tail : ""));
-    const match=body.match(curveLead);
+    const match=body.replace(/\btreasury breakeven inflation curves?\b/i,"breakeven Treasury yield curve").match(curveLead);
     if (!match) return null;
     const [,kind,,tail]=match;
     const raw=kind?.trim().toLowerCase() || "";

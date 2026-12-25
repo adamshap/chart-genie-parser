@@ -410,6 +410,23 @@ test("short comparisons share the stated category and index, and basket follow-u
   assert.equal((await parse("show CPI")).action,"range");
 });
 
+test("Treasury curves distinguish yesterday from the previous close and accept the breakeven title",async()=>{
+  for (const [text,mode,dates] of [
+    ["show nominal Treasury yield curve for yesterday","nominal",["yesterday"]],
+    ["show the Treasury yield curve as of yesterday","nominal",["yesterday"]],
+    ["show Treasury yield curve for previous trading day","nominal",["previous"]],
+    ["show Treasury yield curve for the previous trading day","nominal",["previous"]],
+    ["show real Treasury yield curve for yesterday vs previous close","real",["yesterday","previous"]],
+    ["show Treasury breakeven inflation curve for Jan 3 2024","breakeven",["2024-01-03"]],
+    ["Treasury breakeven inflation curve","breakeven",["latest"]],
+    ["show breakeven Treasury yield curve for Jan 3 2024","breakeven",["2024-01-03"]],
+  ]) {
+    const {commands}=await (await post("/v1/interpret",{text})).json();
+    assert.equal(commands.length,1,text);
+    assert.deepEqual(commands[0].command,{action:"treasuryCurve",mode,dates},text);
+  }
+});
+
 test("combined Treasury curves keep both series and the requested observation dates",async()=>{
   const parse=async text=>{
     const {commands}=await (await post("/v1/interpret",{text})).json();
