@@ -1212,10 +1212,10 @@ for (const phrase of ["Make the COVID shading dark blue","Change the color of th
   assert.deepEqual(commands.parse(phrase),{action:"recolorShading",label:"COVID",color:"#174f7c",shadeTone:"dark",shadeStyle:"dark blue"},phrase);
 }
 for (const [phrase,series,barRate,lineRate] of [
-  ["Show GDP with quarterly annualized bars and a four-quarter line","GDP","three","year"],
+  ["Show GDP with quarterly annualized bars and a four-quarter line","GDP","quarterAnnualized","year"],
   ["Plot core PCE with 1-month annualized bars and a 3-month annualized line","core PCE","annualized","three"],
   ["Plot 1-month annualized core PCE as bars and its 3-month annualized growth as a line","core PCE","annualized","three"],
-  ["Show quarterly annualized GDP as bars and four-quarter GDP as a line","GDP","three","year"],
+  ["Show quarterly annualized GDP as bars and four-quarter GDP as a line","GDP","quarterAnnualized","year"],
 ]) {
   const plotted=commands.parse(phrase);
   assert.equal(plotted?.series,series,phrase);
@@ -1344,6 +1344,12 @@ for (const prefix of ["Are we in a rec","Is it getting harder to find a j"]) {
   assert.deepEqual(commands.predictivePhrases(prefix),[],prefix);
 }
 assert.equal(commands.seriesQuery("real GDP 4-quarter growth").rate,"year");
+for (const phrase of ["CPI quarter over quarter annualized","CPI q/q annualized","quarterly annualized CPI",
+  "CPI annualized quarter-over-quarter","CPI QoQ growth at an annual rate","annualized q/q CPI"]) {
+  assert.deepEqual(commands.seriesQuery(phrase),{name:"CPI",rate:"quarterAnnualized"},phrase);
+}
+assert.deepEqual(commands.seriesQuery("CPI quarter over quarter"),{name:"CPI",rate:"quarter"});
+assert.deepEqual(commands.seriesQuery("CPI 3-month annualized"),{name:"CPI",rate:"three"});
 assert.ok(commands.repeatSuggestions("Show me the sa").includes("Show me the same for SERIES"));
 assert.deepEqual(commands.parse("Show me 5yr minus 1yr breakevens"),
   {action:"namedGap",series:"[exp_market_5]",other:"[exp_market_1]",period:undefined});

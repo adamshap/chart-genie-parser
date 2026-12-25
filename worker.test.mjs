@@ -3,6 +3,30 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("inline quarterly requests carry their rate through the browser boundary",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [text,series,rate] of [["CPI quarter over quarter annualized","CPI","quarterAnnualized"],
+    ["core CPI q/q annualized","core CPI","quarterAnnualized"],["CPI quarter over quarter","CPI","quarter"]]) {
+    const request=parser.parse(text+" in 2023");
+    assert.equal(request.series,series);
+    assert.equal(request.rate,rate);
+    assert.deepEqual(request.period,["2023","2023"]);
+    assert.equal(parser.parse(text).rate,rate);
+  }
+});
+
+test("spelled-out quarterly windows match numeric growth requests",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const [word,n] of [["two",2],["three",3],["eight",8]]) {
+    for (const request of [word+"-quarter annualized growth","CPI at "+word+" quarters percent change"]) {
+      const actual=parser.parse(request);
+      assert.equal(actual?.window,n,request);
+      assert.equal(actual.frequency,"quarter",request);
+      assert.deepEqual(actual,parser.parse(request.replace(word,String(n))));
+    }
+  }
+});
+
 test("unemployment comparisons keep the measure, group order and dates",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for (const [text,group,count,period] of [

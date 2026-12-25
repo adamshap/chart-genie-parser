@@ -86,11 +86,16 @@ const ChartCommands = (() => {
   const monthly = "(?:monthly|month(?:[ -]over[ -]|[ -]on[ -])month|m/m|mom|m[ -]o[ -]m|m over m|"+interval([1,"one"])+")(?: (?:rate|growth|change))?";
   const monthlyAnnualized = monthly+" "+annualSuffix+"|"+annualSuffix+"(?: "+monthly+")?|an annual rate";
   const annualizedHorizon = number => interval(number)+"(?: (?:growth|change|rate))?(?: "+annualSuffix+")?|"+annualSuffix+" "+interval(number);
+  // A calendar quarter uses period averages, not a rolling three-month interval.
+  const quarterChange = "(?:q/q|qoq|q[ -](?:over|on)[ -]q|quarter/quarter|quarter[ -](?:over|on|to)[ -]quarter)";
+  const quarterGrowth = "(?:"+quarterChange+"|quarterly)(?: (?:growth|change|rate))?";
   const rates = [
     ["year",yearOverYear],
+    ["quarterAnnualized",quarterGrowth+" "+annualSuffix+"|"+annualSuffix+" "+quarterGrowth],
+    ["quarter",quarterChange+"(?: (?:growth|change|rate))?"],
     ["annualized",monthlyAnnualized],
     ["monthly",monthly],
-    ["three",annualizedHorizon([3,"three"])+"|(?:q/q|quarterly|quarter[ -]over[ -]quarter) ann(?:ualized|ualised|\\.?)"],
+    ["three",annualizedHorizon([3,"three"])],
     ["six",annualizedHorizon([6,"six"])],
     ["level","levels?"],
   ];

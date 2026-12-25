@@ -385,7 +385,8 @@ function shortChartEdit(text) {
   if (/^(?:what|how) about (?:last|previous) (?:year|quarter|month)$/.test(body)) return grammar.parse(body);
   return null;
 }
-const customGrowthDuration = "(\\d+)\\s*[-–]?\\s*(months?|mths?|mos?|m|quarters?|qtrs?|qs?|years?|yrs?|ys?)";
+const quarterCounts = {one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12};
+const customGrowthDuration = "(\\d+|(?:" + Object.keys(quarterCounts).join("|") + ")(?=[ -–]+q))\\s*[-–]?\\s*(months?|mths?|mos?|m|quarters?|qtrs?|qs?|years?|yrs?|ys?)";
 const percentGrowthWording = "(?:(?:percent(?:age)?|pct\\.?|%)\\s*(?:change|chg|growth)|growth(?:\\s+rate)?|rate(?:\\s+(?:of\\s+)?(?:change|chg))|change|chg)";
 const annualGrowthModifier = "(?:annuali[sz]ed|ann\\.?|a\\.?r\\.?|(?:at\\s+)?(?:(?:an?|the)\\s+)?annual\\s+rate)";
 const annualGrowthTail = "\\s*[, ]\\s*(?:\\(" + annualGrowthModifier + "\\)|" + annualGrowthModifier + ")";
@@ -415,7 +416,7 @@ function customGrowthRequest(text) {
   const series = subject && !/^(?:it|this|them|both|all|(?:(?:this|these|both|all|the|current) )*(?:series|charts?|plots?|lines?))$/i.test(subject) ? subject : undefined;
   const mode = /^(?:add|include|overlay)$/i.test(verb?.[1]) ? "add" :
     series && (!verb || /^(?:show|plot|graph|chart|display|give)$/i.test(verb[1])) ? "new" : "edit";
-  return { action: "periodGrowth", window: Number(count), frequency,
+  return { action: "periodGrowth", window: quarterCounts[count.toLowerCase()] ?? Number(count), frequency,
     annualize: annualGrowth.test(measure) || Boolean(postposed), series, mode };
 }
 import measureChoice from "./measure-choice.cjs";
@@ -685,9 +686,20 @@ export default {
         if(['select','addChartSeries','catalogSeriesChoice','stockIndex'].includes(addition?.action) && hasResolvedOperands(addition))
           return {...addition,addToChart:true};
       }
-      return corrected !== text && freeTextActions.has(parsed?.action)
+      const result = corrected !== text && freeTextActions.has(parsed?.action)
         ? finance.interpret(text) ?? parsed
         : parsed;
+      // Send the calendar frequency with the subject. The dashboard's legacy
+      // lookup otherwise treats “q/q annualized” as a rolling three-month rate.
+      if (!result || (["range","select"].includes(result.action) && result.series && !result.rate)) {
+        const operand = result?.series || phrased;
+        if (/\b(?:quarter|quarterly|qoq|q\/q|q (?:on|over) q)\b/i.test(operand)) {
+          const {name,rate,conflictingRates}=grammar.seriesQuery(operand);
+          if (!conflictingRates && (rate==="quarter" || rate==="quarterAnnualized"))
+            return {...(result || {action:"range"}),series:name,rate};
+        }
+      }
+      return result;
     } finally {
       grammar.clearRequestCache();
     }
