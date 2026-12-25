@@ -999,7 +999,12 @@ function interpret(text,allowComparison=true) {
   if (monthlyGdpRequest.test(text.replace(/\s+/g, " "))) return { action: "quarterlyGDPOnly" };
   if (/\bgrowth\b/i.test(text) && nominalGdpGrowth.test(text)) return { action: "range", series: "[nominal_gdp]", rate: "year" };
   const priceBasis = allowComparison && /\b(?:nominal|current[- ]dollar)\b/i.test(text) && priceBasisRequest(text);
-  if (priceBasis) return sharedComparison(text) || laborComparison(text) || priceBasis;
+  if (priceBasis) {
+    // Parse the full request before treating a curve and its dates as a series name.
+    const curve = grammar.parse(text);
+    if (curve?.action==="treasuryCurve" && curve.mode==="both") return curve;
+    return sharedComparison(text) || laborComparison(text) || priceBasis;
+  }
   const debt = allowComparison && /\b(?:debt|bills?|notes?|bonds?)\b/i.test(text) && debtHolderComparison(text);
   if (debt) return debt;
   const trade = tradeRequest(text);

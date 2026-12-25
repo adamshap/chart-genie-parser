@@ -546,7 +546,13 @@ assert.deepEqual(commands.parse("I want an event bar on September 2001"),
   {action:"event",date:"September 2001",label:""});
 assert.deepEqual(commands.parse("Add an event on September 2001 labeled Sept 11th 2001"),
   {action:"event",date:"September 2001",label:"Sept 11th 2001"});
-assert.deepEqual(commands.eventPeriod("September 11, 2001"),["2001-09","2001-09"]);
+assert.deepEqual(commands.eventPeriod("September 11, 2001"),["2001-09-11","2001-09-11"]);
+for (const date of ["2022-06-16","June 16 2022","Jun 16th, 2022"])
+  assert.deepEqual(commands.eventPeriod(date),["2022-06-16","2022-06-16"]);
+assert.deepEqual(commands.eventPeriod("June 2022"),["2022-06","2022-06"]);
+assert.deepEqual(commands.eventPeriod("Feb 9 2024"),["2024-02-09","2024-02-09"]);
+assert.equal(commands.eventPeriod("2022-02-29"),null);
+assert.deepEqual(commands.shadePeriod("2022-06-16 to June 29 2022"),["2022-06","2022-06"]);
 assert.deepEqual(commands.eventPeriod("2016"),["2016-01","2016-12"]);
 assert.equal(commands.eventPeriod("February 30, 2016"),null);
 assert.deepEqual(commands.split('Add an event in 2016 labeled "First and then second" then add recession bars'),

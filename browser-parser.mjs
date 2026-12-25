@@ -586,6 +586,7 @@ export default {
   resolveWording(text) { return chartIntent(text) || everydayPhrasing(text); },
   rewrite(text) { return typeof text==="string" ? everydayPhrasing(text) : text; },
   demographicKey:grammar.demographicKey,
+  eventPeriod:grammar.eventPeriod,
   split(text) {
     if (breadthChart(text) || pathComparison(text)) return [text];
     // Commas can separate states or belong to Washington, D.C.

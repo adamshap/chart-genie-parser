@@ -1223,7 +1223,8 @@ const ChartCommands = (() => {
       .replace(/^(\d{4})\/(\d{1,2})$/,(_,year,month)=>year+"-"+monthText(month))
       .replace(/^(\d{1,2})\/(?:(\d{1,2})\/)?(\d{4})$/,
         (_,month,day,year)=>year+"-"+monthText(month)+(day ? "-"+monthText(day) : ""));
-    return bounds([normalized,normalized]) ? normalized : eventPeriod(normalized)?.[0];
+    // Chart ranges and shading still use month boundaries, even for dated endpoints.
+    return bounds([normalized,normalized]) ? normalized : eventPeriod(normalized)?.[0].slice(0,7);
   }
   const startChartSubject="(?:(?:the|this|my|our|current|existing) )?(?:(?:current|existing) )?(?:chart|plot|graph|series|data|history|view|(?:date|time) range|x[- ]axis)";
   const startChartEdge="(?:(?:the|this|current) )?(?:start(?:ing)?(?: date| point)?|beginning|left (?:edge|end|bound(?:ary)?|limit)|(?:first|earliest|initial) date|lower bound)(?: (?:of|for|on) "+startChartSubject+")?";
@@ -3047,7 +3048,7 @@ const ChartCommands = (() => {
   const curveName="(?:(?:u\\.?s\\.? )?(?:treasury |government bond |bond )?(?:par )?yield curves?|(?:treasury |treasuries )?(?:term structure of (?:interest rates|yields)|yields by maturity)|(?:treasury |u\\.?s\\.? )curve)";
   const curveLead=new RegExp("^"+politeLead+
     "(?:(?:show(?: me| us)?|plot(?: me)?|draw|chart|graph|display|give me|pull up|bring up|let me see|compare|i want to see|i'd like to see) )?(?:the )?"+
-    "((?:nominal and real|real and nominal|nominal vs\\.? real|nominal|real|tips|breakeven|inflation[- ]adjusted) )?"+
+    "((?:nominal (?:and|vs\\.?|versus) real|real (?:and|vs\\.?|versus) nominal|nominal|real|tips|breakeven|inflation[- ]adjusted) )?"+
     "((?:current|latest|historical|today's) )?"+curveName+"(?: (.+))?$","i");
   function curveDate(text) {
     const value=text.trim().replace(/^(?:(?:as of|on|in|for|at|from|the end of|end of) )+/i,"").replace(/\s+please$/i,"");
@@ -3056,7 +3057,9 @@ const ChartCommands = (() => {
     if (/^(?:(?:a|one|1) year ago|same (?:time|date) last year|this time last year)$/i.test(value)) return "year-ago";
     if (/^before (?:covid|the pandemic)$/i.test(value)) return "2020-02";
     if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return eventPeriod(value) ? value : undefined;
-    const full=value.match(/^([a-z]+)\.? (\d{1,2}),? (\d{4})$|^(\d{1,2})\/(\d{1,2})\/(\d{4})$/i);
+    // Keep the day before the general date-range parser reduces it to a month.
+    const full=value.replace(/^(\d{1,2})(?:st|nd|rd|th)? ([a-z]+)\.? (\d{4})$/i,"$2 $1 $3")
+      .match(/^([a-z]+)\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})$|^(\d{1,2})\/(\d{1,2})\/(\d{4})$/i);
     if (full) {
       const month=full[1] ? monthNames.findIndex(name=>name.toLowerCase().startsWith(full[1].toLowerCase()))+1 : Number(full[4]);
       const day=Number(full[2] || full[5]),year=full[3] || full[6];
@@ -3074,7 +3077,7 @@ const ChartCommands = (() => {
     if (!match) return null;
     const [,kind,,tail]=match;
     const raw=kind?.trim().toLowerCase() || "";
-    const mode=/and|vs/.test(raw) ? "both" : /^breakeven/.test(raw) ? "breakeven" :
+    const mode=/and|vs|versus/.test(raw) ? "both" : /^breakeven/.test(raw) ? "breakeven" :
       /^(?:real|tips|inflation)/.test(raw) ? "real" : "nominal";
     const dates=tail ? tail.split(/ (?:vs\.?|versus|against|with|alongside|and|compared (?:with|to)) /i).map(curveDate) : ["latest"];
     if (!dates.length || dates.length>4 || !dates.every(Boolean)) return null;
@@ -3938,6 +3941,8 @@ const ChartCommands = (() => {
     if (day!==null) {
       const year=Number(period[0].slice(0,4)), month=Number(period[0].slice(5));
       if (day<1 || day>new Date(Date.UTC(year,month,0)).getUTCDate()) return null;
+      const exact=period[0]+"-"+String(day).padStart(2,"0");
+      return [exact,exact];
     }
     return period;
   }

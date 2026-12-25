@@ -410,6 +410,32 @@ test("short comparisons share the stated category and index, and basket follow-u
   assert.equal((await parse("show CPI")).action,"range");
 });
 
+test("combined Treasury curves keep both series and the requested observation dates",async()=>{
+  const parse=async text=>{
+    const {commands}=await (await post("/v1/interpret",{text})).json();
+    assert.equal(commands.length,1,text);
+    return commands[0].command;
+  };
+  for (const [text,dates] of [
+    ["show nominal and real Treasury yield curves for Jan 3 2024",["2024-01-03"]],
+    ["show real and nominal Treasury yield curves for Jan 3 2024",["2024-01-03"]],
+    ["show real and nominal Treasury yield curves for January 3rd, 2024",["2024-01-03"]],
+    ["show nominal and real Treasury yield curves for 3 Jan 2024",["2024-01-03"]],
+    ["show nominal vs real Treasury yield curve",["latest"]],
+    ["show real vs. nominal Treasury yield curves for 2024-01-03",["2024-01-03"]],
+    ["show nominal versus real Treasury yield curves for 1/3/2024",["2024-01-03"]],
+    ["show the nominal and real Treasury yield curves for 2024 vs 2025",["2024","2025"]],
+    ["show nominal and real Treasury yield curves for Jan 3, 2024 and Jan 5, 2024",["2024-01-03","2024-01-05"]],
+  ]) assert.deepEqual(await parse(text),{action:"treasuryCurve",mode:"both",dates},text);
+  assert.notEqual((await parse("show nominal and real Treasury yield curves for February 30 2024"))?.action,"treasuryCurve");
+  assert.deepEqual(await parse("show nominal and real GDP since 2019"),
+    {action:"comparePriceBasis",series:"GDP",nominalFirst:true,rate:"level",period:["2019",null]});
+  assert.deepEqual(await parse("show nominal and real 10-year Treasury yields"),
+    {action:"comparePriceBasis",series:"10-year Treasury yields",nominalFirst:true,rate:"level"});
+  assert.deepEqual(await parse("show nominal and real consumer spending"),
+    {action:"compare",series:"[nominal_pce]",other:"[real_pce]"});
+});
+
 test("labor comparisons recover shared wording and allow measure follow-ups",async()=>{
   const parse=async text=>(await (await post("/v1/interpret",{text})).json()).commands[0].command;
   const education=await parse("shwo college v. high school unemployment from 2010-01 to 2024-12");
