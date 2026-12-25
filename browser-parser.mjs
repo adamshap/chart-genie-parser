@@ -658,6 +658,16 @@ export default {
       if (pair) return finance.interpret("show "+pair[1]+" vs "+pair[2]+pair[3]);
       if (/^(?:show |plot |chart )?6[ -]month treasury bill(?: yield)?$/i.test(phrased))
         return {action:"range",series:"[treasury_6m]"};
+      // Split the chart dates from the measurement window before either can
+      // become part of the series name, including edits with no named series.
+      if (/(?:\d|[ -])q(?:uarter|tr)?s?\b/i.test(phrased) && /\b(?:in|from|since|through|between|during|for|last|past|until|to|over)\b/i.test(phrased)) {
+        const range=grammar.parse(phrased) || grammar.parse("show "+phrased);
+        if (range?.action==="range" && range.series && (range.period || range.months)) {
+          const request=customGrowthRequest(range.series);
+          if (request?.frequency==="quarter")
+            return {...request,...(range.period ? {period:range.period} : {months:range.months})};
+        }
+      }
       const growth = customGrowthRequest(phrased);
       if (growth) return growth;
       const original = correctRelationSpelling(phrased);

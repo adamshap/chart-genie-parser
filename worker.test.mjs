@@ -15,6 +15,18 @@ test("inline quarterly requests carry their rate through the browser boundary",a
   }
 });
 
+test("dated quarter windows keep their subject, cadence and chart bounds",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const phrase of ["CPI 2 quarter annualized","CPI two-quarter annualized growth","show CPI at 2q annualized growth"]) {
+    const request=parser.parse(phrase+" in 2023");
+    assert.deepEqual(request,{action:"periodGrowth",series:"CPI",mode:"new",window:2,annualize:true,frequency:"quarter",period:["2023","2023"]});
+    assert.deepEqual(parser.parse(phrase+" since 2022").period,["2022",null]);
+    assert.equal(parser.parse(phrase+" for the last five years").months,60);
+  }
+  assert.equal(parser.parse("2 quarter annualized in 2023").mode,"edit");
+  assert.equal(parser.parse("CPI 3-month annualized in 2023").action,"range");
+});
+
 test("spelled-out quarterly windows match numeric growth requests",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for (const [word,n] of [["two",2],["three",3],["eight",8]]) {
