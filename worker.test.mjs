@@ -3,6 +3,20 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("employment direction uses payroll levels while payroll gains retain monthly changes",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for (const q of ["Is US employment falling?", "Are nonfarm payrolls rising?", "Is U.S. payroll employment declining?"]) {
+    const result=await parser.parse(q);
+    assert.equal(result.sector,"total nonfarm",q);
+    assert.equal(result.measure,"employment",q);
+    assert.equal(result.months,36,q);
+  }
+  assert.equal(parser.resolveWording("Is employment falling this year?"),"show total nonfarm payroll employment this year");
+  assert.equal((await parser.parse("Are payroll gains falling?")).series,"[payems_change]");
+  for (const q of ["Is unemployment falling?","Is employment growth rising?","Is employment slowing?"])
+    assert.notEqual((await parser.parse(q))?.sector,"total nonfarm",q);
+});
+
 test("public series preserve dates, thresholds, state abbreviations and established defaults",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for(const [q,id] of [
