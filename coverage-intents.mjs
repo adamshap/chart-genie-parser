@@ -1,3 +1,4 @@
+import {expandedIntent} from "./expanded-intents.mjs";
 // Exact catalog names. Preserve existing defaults for an established series unless a history is requested.
 const names=new Map(), regions=new Map();
 const clean=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[‐‑–—,-]/g," ").replace(/\s+/g," ").trim();
@@ -138,6 +139,11 @@ for (const [code,title] of Object.entries({"100000":"Total private","110099":"Mi
   const group=code.endsWith("99")?code:code.slice(0,4);
   const terms=[title,...({"620000":["health care","healthcare"],"540099":["professional services"],"440000":["retail"],
     "480099":["transportation"],"910000":["federal government"],"920000":["state and local government"]}[code]||[])];
+  for (const [suffix,words] of [["hil",["hires","hiring","new hires"]],["ldl",["layoffs","layoffs and discharges"]],
+    ["hir",["hires rate","hiring rate","hire rate"]],["ldr",["layoffs rate","layoff rate","layoffs and discharges rate"]]]) {
+    const id="jts"+group+suffix;
+    register(id,[id,"jts"+code+"000000000"+suffix,...terms.flatMap(t=>words.flatMap(w=>[t+" "+w,w+" in "+t,w+" for "+t,w+" "+t]))]);
+  }
   for (const [suffix,what] of [["jol","job openings"],["qul","quits"]]) {
     const id="jts"+group+suffix;
     register(id,[id,...terms.flatMap(t=>[t+" "+what,what+" in "+t,what+" "+t,"JOLTS "+t+" "+what])]);
@@ -168,6 +174,13 @@ export function coverageIntent(q,original=q) {
   const term=(date?q.slice(0,date.index):q).replace(/^compare /,"").replace(/\s+/g," ").trim();
   const plot=id=>({action:"guidedChart",operation:"plot",id,...span});
   const many=ids=>({action:"guidedChart",operation:"coverageComparison",ids,...span});
+  const exact=names.get(clean(term));
+  if (exact==="credit_card_delinquency" || exact==="mortgage_delinquency") return plot(exact);
+  const extra=expandedIntent(term,regions,original,span.period);
+  if(extra?.reason) return decline(extra.reason);
+  if(extra) return extra.ids ? {...many(extra.ids),...extra} : {...plot(extra.id),...extra};
+  const industry=names.get(clean(term.replace(/·/g," ")).replace(/^(?:bls )?jolts? /,""));
+  if(/^jts\d+(?:hi|ld)[lr]$/.test(industry)) return plot(industry);
   const states=()=>({action:"guidedChart",operation:"states"});
   if (/^(?:state (?:level )?unemployment rates?|unemployment(?: rates?)? (?:by state|(?:in|for) all states))$/.test(term))
     return states();

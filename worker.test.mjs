@@ -3,6 +3,25 @@ import test from "node:test";
 import worker from "./worker.mjs";
 import grammar from "./chart-commands.cjs";
 
+test("public series preserve dates, thresholds, state abbreviations and established defaults",async()=>{
+  const {default:parser}=await import("./browser-parser.mjs");
+  for(const [q,id] of [
+    ["Texas GDP levels","state_gdp_tx"],["real GDP in CA","state_rgdp_ca"],["jobs in ME","state_payroll_me"],
+    ["household debt delinquency rate","hhdebt_total_delinquency_30"],
+    ["Household debt delinquency rate (90+ days)","hhdebt_total_delinquency"],
+    ["NY Fed credit card delinquency rate","hhdebt_credit_card_delinquency"],
+    ["credit card delinquency rate","credit_card_delinquency"],["mortgage delinquency rate","mortgage_delinquency"],
+    ["Pittsburgh CPI since 2010","local_cpi_pittsburgh_semiannual"],
+    ["Pittsburgh CPI from 1950 to 1960","local_cpi_pittsburgh"],
+  ]) assert.equal(parser.parse(q)?.id,id,q);
+  assert.equal(parser.parse("coffee prices").series,"[commodity_coffee]");
+  assert.equal(parser.parse("San Francisco CPI inflation").rate,"year");
+  assert.deepEqual(parser.parse("Texas and Ohio payrolls").ids,["state_payroll_tx","state_payroll_oh"]);
+  for(const q of ["jobs for me","plot GDP for me","auto loan delinquency rate (30+ days)","monthly GDP in California",
+    "US weekly Texas GDP","weekly retail sales excluding gasoline","Pittsburgh CPI since 2020"])
+    assert.equal(parser.parse(q)?.operation,"decline",q);
+});
+
 test("inline quarterly requests carry their rate through the browser boundary",async()=>{
   const {default:parser}=await import("./browser-parser.mjs");
   for (const [text,series,rate] of [["CPI quarter over quarter annualized","CPI","quarterAnnualized"],

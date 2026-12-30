@@ -40,6 +40,7 @@ jobs:
           node rule-tests/test_interactions_round2.mjs
           node rule-tests/test_finance_suggestions.mjs
           node rule-tests/check_finance_names.mjs finance-names.json
+          node rule-tests/check_expanded_series.mjs
           node rule-tests/check_existing_home_sales.mjs
           node rule-tests/test_align_data_start.cjs
           node rule-tests/test_chart_commands.js
