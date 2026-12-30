@@ -7,6 +7,9 @@ test("public series preserve dates, thresholds, state abbreviations and establis
   const {default:parser}=await import("./browser-parser.mjs");
   for(const [q,id] of [
     ["Texas GDP levels","state_gdp_tx"],["real GDP in CA","state_rgdp_ca"],["jobs in ME","state_payroll_me"],
+    ["delinquency rate on all loans","dralacbn"],
+    ["all loans delinquency rate since 2015","dralacbn"],
+    ["NY Fed delinquency rate on all loans","hhdebt_total_delinquency"],
     ["household debt delinquency rate","hhdebt_total_delinquency_30"],
     ["Household debt delinquency rate (90+ days)","hhdebt_total_delinquency"],
     ["NY Fed credit card delinquency rate","hhdebt_credit_card_delinquency"],
