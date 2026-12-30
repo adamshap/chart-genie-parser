@@ -2,6 +2,10 @@
 // measures, not the search results. Vary both the wording and date window.
 import assert from "node:assert/strict";
 import parser from "../browser-parser.mjs";
+for (const q of ["pls show me new unemployment claims","pls let me see initial jobless claims"])
+  assert.equal(parser.parse(q).series,"[icsa]",q);
+assert.equal(parser.parse("ME initial claims").id,"claims_initial_me");
+assert.equal(parser.parse("me initial claims").operation,"decline");
 const examples={
   retail:{retail_ex_auto_gas:["retail sales excluding autos and gas","retail sales ex cars & gasoline","retail sales without gas and autos","US retail sales less autos and gas"],
     retail_control:["retail sales control group","control group retail sales","retail control group","Census retail control"],
